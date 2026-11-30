@@ -41,7 +41,7 @@ canonical: "https://praemienflug-planer.de/meilen-sammeln/payback-punkte-miles-a
     <article class="seo-content">
       <div class="article-card seo-card" id="bonus-status">
         <p class="eyebrow">Aktueller Transferbonus · {{ site.data.offers.payback_transfer.last_checked_display }}</p>
-        <h2>{{ site.data.offers.payback_transfer.current_bonus_display | capitalize }}</h2>
+        <h2>{{ site.data.offers.payback_transfer.current_bonus_display | replace_first: 'kein ', 'Kein ' }}</h2>
         {% if site.data.offers.payback_transfer.current_bonus_percent == 0 %}
         <p>Auf den öffentlich zugänglichen Partnerseiten ist derzeit kein Bonus ausgewiesen. Im Januar 2026 gab es 25 %, im Juli 2026 zuletzt 10 % extra Meilen. Eine weitere Aktion zum Jahreswechsel 2026/2027 ist denkbar, aber nicht angekündigt. Einen festen Termin oder eine garantierte Bonushöhe gibt es nicht.</p>
         <p><strong>Meine Empfehlung:</strong> Wenn keine konkrete Buchung ansteht, würde ich die verfügbaren PAYBACK Punkte zunächst behalten und vor dem Transfer den Aktionsstatus prüfen. Bei passenden Prämienplätzen kann ein sofortiger Transfer trotzdem sinnvoll sein.</p>
