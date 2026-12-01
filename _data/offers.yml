@@ -2,8 +2,8 @@ last_checked: "2026-09-01"
 last_checked_display: "01.09.2026"
 
 amex:
-  last_checked: "2026-09-01"
-  last_checked_display: "01.09.2026"
+  last_checked: "2026-12-01"
+  last_checked_display: "01.12.2026"
   referral_terms_url: "https://www.americanexpress.com/de-de/amexcited/benefits/amex-freunde-werben"
   platinum:
     product: "American Express Platinum"
@@ -47,8 +47,8 @@ amex:
     product: "American Express Green"
     bonus_value: 10000
     bonus_display: "10.000 MR"
-    bonus_qualifier: ""
-    minimum_spend_display: "Bedingungen im geöffneten Link prüfen"
+    bonus_qualifier: "bis zu"
+    minimum_spend_display: "2.000 € Kartenumsatz in 6 Monaten"
     public_offer_display: "40 € Startguthaben bei 2.000 € Umsatz in 6 Monaten"
     fee_monthly_eur: 5
     fee_monthly_display: "5 €"
@@ -71,8 +71,8 @@ amex:
     status: "current"
   payback:
     product: "PAYBACK American Express"
-    last_checked: "2026-11-16"
-    last_checked_display: "16.11.2026"
+    last_checked: "2026-12-01"
+    last_checked_display: "01.12.2026"
     valid_until: "2026-12-13"
     valid_until_display: "13.12.2026, 23:59 Uhr"
     referral_bonus: 2000
@@ -81,7 +81,7 @@ amex:
     bonus_display: "bis zu 5.000 PAYBACK Punkte"
     bonus_short_display: "bis zu 5.000 °P"
     minimum_spend_display: "3.000 Punkte nach Kartenausstellung + 2.000 Punkte bei mindestens 500 € Umsatz innerhalb der ersten 2 Monate nach Kartenerhalt; für den Zusatzbonus 12 Monate nicht kündigen"
-    public_offer_display: "bis zu 3.000 Extra°Punkte"
+    public_offer_display: "1.000 Extra°Punkte direkt bei Amex"
     annual_fee_eur: 0
     annual_fee_display: "0 €"
     offer_type: "referral"
@@ -90,8 +90,8 @@ amex:
     status: "current"
 
 miles_and_more_credit_card:
-  last_checked: "2026-09-01"
-  last_checked_display: "01.09.2026"
+  last_checked: "2026-12-01"
+  last_checked_display: "01.12.2026"
   common:
     earn_divisor_eur: 2
     earn_rate_display: "1 Meile je 2 € Kartenumsatz"
@@ -116,23 +116,28 @@ miles_and_more_credit_card:
     product: "Miles & More Blue Credit Card"
     fee_monthly_eur: 5.5
     fee_monthly_display: "5,50 €"
-    welcome_miles: 500
-    welcome_miles_display: "500 Meilen"
+    welcome_miles: 10000
+    welcome_miles_display: "10.000 Meilen"
     welcome_points: 40
     welcome_points_display: "40 Points"
-    welcome_offer_display: "500 Meilen + 40 Points"
-    offer_display: "500 Meilen + 40 Points"
-    combined_offer_display: "12 Monate ohne Kartenpreis + 500 Meilen + 40 Points"
+    lounge_vouchers: 2
+    welcome_offer_display: "10.000 Meilen + 40 Points + 2 Lounge-Voucher"
+    offer_display: "10.000 Meilen + 40 Points + 2 Lounge-Voucher"
+    combined_offer_display: "10.000 Meilen + 40 Points + 2 Lounge-Voucher"
+    valid_until: "2026-12-30"
+    valid_until_display: "30.12.2026"
+    status: "current"
+  gold_business:
+    product: "Miles & More Gold Credit Card Business"
+    offer_display: "4.000 Meilen + 40 Points"
     valid_until: "2026-12-31"
     valid_until_display: "31.12.2026"
-    promo_display: "12 Monate ohne Kartenpreis"
-    promo_valid_until: "2026-09-30"
-    promo_valid_until_display: "30.09.2026"
-    promo_savings_eur: 66
-    promo_savings_display: "66 €"
-    promo_note: "12 Monate ohne Kartenpreis bis 30.09.2026; 500 Meilen + 40 Points bis 31.12.2026"
-    promo_status: "current"
-    status: "current"
+  blue_business:
+    product: "Miles & More Blue Credit Card Business"
+    offer_display: "20.000 Meilen + 40 Points + 2 Lounge-Voucher"
+    valid_until: "2026-12-30"
+    valid_until_display: "30.12.2026"
+    fee_monthly_display: "5,50 €"
   myflex:
     product: "Miles & More MyFlex Credit Card"
     fee_monthly_eur: 0
