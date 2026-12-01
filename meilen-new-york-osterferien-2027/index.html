@@ -30,12 +30,12 @@ schema_json: |
 <tr><td>22.03.2027: QDU–FRA–JFK<br>Zug + Flug</td><td>08:22–14:35<br>11 Std. 13 Min.</td><td>16.553</td><td>286,53 €</td></tr>
 <tr><td>31.03.2027: JFK–MUC–DUS<br>Ankunft 01.04.</td><td>17:30–09:40 (+1)<br>10 Std. 10 Min.</td><td>92</td><td>363,30 USD</td></tr>
 </tbody></table></div>
-{% assign ny_files = site.static_files | where: "path", "/images/new-york-osterferien-2027/award-hinflug.png" %}
-{% assign ny_return = site.static_files | where: "path", "/images/new-york-osterferien-2027/award-rueckflug.png" %}
+{% assign ny_files = site.static_files | where: "path", "/images/new-york-osterferien-2027/award-hinflug.webp" %}
+{% assign ny_return = site.static_files | where: "path", "/images/new-york-osterferien-2027/award-rueckflug.webp" %}
 {% if ny_files.size > 0 or ny_return.size > 0 %}
 <div class="ny-shots">
-{% if ny_files.size > 0 %}<figure><a href="/images/new-york-osterferien-2027/award-hinflug.png"><img src="/images/new-york-osterferien-2027/award-hinflug.png" loading="lazy" alt="Miles & More Tarifauswahl Hinflug: Economy Light 16.553 Meilen plus 286,53 Euro, Comfort 24.241 Meilen bei gleicher Zuzahlung"></a><figcaption>Hinflug: Light und Comfort in der Tarifauswahl am 01.12.2026.</figcaption></figure>{% endif %}
-{% if ny_return.size > 0 %}<figure><a href="/images/new-york-osterferien-2027/award-rueckflug.png"><img src="/images/new-york-osterferien-2027/award-rueckflug.png" loading="lazy" alt="Miles & More Rückflug: Economy Light 92 Meilen plus 363,30 US-Dollar, Comfort 22.060 Meilen bei gleicher Zuzahlung"></a><figcaption>Rückflug: 92 Meilen im Light-Tarif, noch keine bestätigte Buchung.</figcaption></figure>{% endif %}
+{% if ny_files.size > 0 %}<figure><a href="/images/new-york-osterferien-2027/award-hinflug.webp"><img src="/images/new-york-osterferien-2027/award-hinflug.webp" loading="lazy" alt="Miles & More Tarifauswahl Hinflug: Economy Light 16.553 Meilen plus 286,53 Euro, Comfort 24.241 Meilen bei gleicher Zuzahlung"></a><figcaption>Hinflug: Light und Comfort in der Tarifauswahl am 01.12.2026.</figcaption></figure>{% endif %}
+{% if ny_return.size > 0 %}<figure><a href="/images/new-york-osterferien-2027/award-rueckflug.webp"><img src="/images/new-york-osterferien-2027/award-rueckflug.webp" loading="lazy" alt="Miles & More Rückflug: Economy Light 92 Meilen plus 363,30 US-Dollar, Comfort 22.060 Meilen bei gleicher Zuzahlung"></a><figcaption>Rückflug: 92 Meilen im Light-Tarif, noch keine bestätigte Buchung.</figcaption></figure>{% endif %}
 </div>{% endif %}
 <h2>Was kostet New York für vier Personen mit und ohne Meilen?</h2>
 <p>Das reguläre Lufthansa-Return-Ticket im Economy-Light-Tarif wurde mit 4.195,52 € für alle Reisenden angezeigt. Ich verwende bewusst den Return-Preis und nicht zwei möglicherweise teurere bezahlte One-Way-Tickets.</p>
