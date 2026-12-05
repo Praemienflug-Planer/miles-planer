@@ -31,6 +31,8 @@
     ['/meilen-sammeln-familie/', 'Meilen sammeln als Familie'],
     ['/payback-punkte-sammeln-familie/', 'PAYBACK Punkte sammeln als Familie'],
     ['/tools/', 'Tools'],
+    ['/reiseziele/', 'Reiseziele und Erfahrungsberichte'],
+    ['/erfahrungsberichte/lufthansa-business-class-valencia-duesseldorf/', 'Lufthansa Business Class ab Valencia'],
     ['/faq/', 'FAQ'],
     ['/ueber-das-projekt/', 'Über das Projekt'],
     ['/kontakt.html', 'Kontakt'],
@@ -40,19 +42,28 @@
   ]);
 
   const categoryRoutes = [
+    { prefix: '/meilen-sammeln/payback-mallorca/', name: 'Reiseziele', path: '/reiseziele/' },
+    { prefix: '/meilen-thailand/', name: 'Reiseziele', path: '/reiseziele/' },
+    { prefix: '/meilen-new-york/', name: 'Reiseziele', path: '/reiseziele/' },
+    { prefix: '/meilen-new-york-osterferien-2027/', name: 'Reiseziele', path: '/reiseziele/' },
+    { prefix: '/florida-mit-meilen/', name: 'Reiseziele', path: '/reiseziele/' },
+    { prefix: '/erfahrungsberichte/', name: 'Reiseziele', path: '/reiseziele/' },
     { prefix: '/meilen-sammeln/', name: 'Meilen sammeln', path: '/meilen-sammeln/' },
-    { prefix: '/tools/', name: 'Tools', path: '/tools/' },
-    { prefix: '/meilen-thailand/', name: 'Beispiele', path: '/meilen-thailand/' },
-    { prefix: '/meilen-new-york/', name: 'Beispiele', path: '/meilen-thailand/' },
-    { prefix: '/florida-mit-meilen/', name: 'Beispiele', path: '/meilen-thailand/' },
-    { prefix: '/meilen-business-class/', name: 'Beispiele', path: '/meilen-thailand/' },
-    { prefix: '/vier-praemienflug-plaetze-finden/', name: 'Beispiele', path: '/meilen-thailand/' },
-    { prefix: '/praemienflug-steuern-gebuehren/', name: 'Beispiele', path: '/meilen-thailand/' },
-    { prefix: '/business-class-mit-kindern/', name: 'Ratgeber', path: '/meilen-sammeln-familie/' },
-    { prefix: '/premium-economy-mit-kindern/', name: 'Ratgeber', path: '/meilen-sammeln-familie/' },
-    { prefix: '/business-class-familie-meilen/', name: 'Ratgeber', path: '/meilen-sammeln-familie/' },
-    { prefix: '/premium-economy-oder-business-class/', name: 'Ratgeber', path: '/meilen-sammeln-familie/' },
-    { prefix: '/payback-punkte-sammeln-familie/', name: 'Ratgeber', path: '/meilen-sammeln-familie/' }
+    { prefix: '/amex-oder-payback/', name: 'Meilen sammeln', path: '/meilen-sammeln/' },
+    { prefix: '/amex-meilen-umrechnen/', name: 'Rechner', path: '/tools/' },
+    { prefix: '/meilen-business-class/', name: 'Reiseplanung', path: '/praemienfluege-familie/' },
+    { prefix: '/vier-praemienflug-plaetze-finden/', name: 'Reiseplanung', path: '/praemienfluege-familie/' },
+    { prefix: '/praemienflug-steuern-gebuehren/', name: 'Reiseplanung', path: '/praemienfluege-familie/' },
+    { prefix: '/business-class-mit-kindern/', name: 'Reiseplanung', path: '/praemienfluege-familie/' },
+    { prefix: '/premium-economy-mit-kindern/', name: 'Reiseplanung', path: '/praemienfluege-familie/' },
+    { prefix: '/business-class-familie-meilen/', name: 'Reiseplanung', path: '/praemienfluege-familie/' },
+    { prefix: '/premium-economy-oder-business-class/', name: 'Reiseplanung', path: '/praemienfluege-familie/' },
+    { prefix: '/meilen-sammeln-familie/', name: 'Reiseplanung', path: '/praemienfluege-familie/' },
+    { prefix: '/miles-and-more-meilenpooling-familie/', name: 'Reiseplanung', path: '/praemienfluege-familie/' },
+    { prefix: '/childs-award-flight-kinder-meilen/', name: 'Reiseplanung', path: '/praemienfluege-familie/' },
+    { prefix: '/meilen-fuer-familienmitglieder-einloesen/', name: 'Reiseplanung', path: '/praemienfluege-familie/' },
+    { prefix: '/payback-punkte-sammeln-familie/', name: 'Reiseplanung', path: '/praemienfluege-familie/' }
+
   ];
 
   function stripBase(pathname) {
@@ -95,7 +106,7 @@
     const category = categoryRoutes.find(route => path.startsWith(route.prefix) && path !== route.path);
     if (category) items.push({ name: category.name, path: category.path });
 
-    if (path.startsWith('/meilen-sammeln/') && path !== '/meilen-sammeln/' && !items.some(item => item.path === '/meilen-sammeln/')) {
+    if (!category && path.startsWith('/meilen-sammeln/') && path !== '/meilen-sammeln/' && !items.some(item => item.path === '/meilen-sammeln/')) {
       items.push({ name: 'Meilen sammeln', path: '/meilen-sammeln/' });
     }
 
