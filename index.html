@@ -10,7 +10,7 @@ twitter_title: "Familien-Prämienflüge realistisch planen"
 twitter_description: "Prüfe kostenlos, ob deine Meilen für eine Familienreise realistisch reichen."
 og_image: "/assets/og/og-home.jpg"
 extra_js:
-  - "/assets/js/deals-status.js?v=20260930-challenge"
+  - "/assets/js/deals-status.js?v=20261205-archive"
 extra_css:
   - "/assets/css/home.css?v=20260916-guided-start-1"
 schema_json: |
@@ -23,86 +23,89 @@ schema_json: |
       <div class="home-hero-grid">
         <div class="home-hero-main">
           <p class="home-index">01 <span aria-hidden="true">—</span> Reiseplanung mit Meilen</p>
-          <h1 id="home-title">Vier Plätze.<br><em>Ein Plan.</em></h1>
-          <p class="home-hero-question">Reichen deine Meilen wirklich für die Familienreise?</p>
-          <p class="home-hero-copy">Ein einzelner Prämienflug klingt schnell machbar. Mit vier Personen, Schulferien und Zuzahlungen sieht die Rechnung anders aus. Ich helfe dir, erst den Bedarf für alle zu prüfen und dann gezielt zu sammeln.</p>
-          <div class="home-hero-actions"><a class="home-button" href="/rechner/" data-event="start_calculator">Familienreise berechnen <span aria-hidden="true">↗</span></a><a class="home-text-link" href="/meilen-sammeln/anfaenger/">Neu hier? So funktioniert’s <span aria-hidden="true">↗</span></a></div>
+          <h1 id="home-title">Prämienflug-Rechner<br><em>für Familien</em></h1>
+          <p class="home-hero-question">Wie viele Meilen braucht ihr für euren Urlaub?</p>
+          <p class="home-hero-copy">Berechne Meilenbedarf, fehlende Punkte, Sammelzeit und den Wert deiner Einlösung für 2 bis 8 Reisende. Kostenlos, ohne Anmeldung.</p>
+          <div class="home-hero-actions"><a class="home-button" href="/rechner/" data-event="start_calculator">Meilenbedarf berechnen <span aria-hidden="true">↗</span></a><a class="home-text-link" href="/meilen-sammeln/anfaenger/">Neu hier? So funktioniert’s <span aria-hidden="true">↗</span></a></div>
         </div>
-        <aside class="home-fieldnote" aria-label="Meine Herangehensweise">
-          <div class="home-fieldnote-top"><span>Aus meiner Planung</span><span>Notiz 01 / 03</span></div>
-          <p>Ein guter Meilenpreis <em>für eine Person</em> ist noch kein Reiseplan für vier.</p>
-          <div class="home-fieldnote-bottom"><span>Verfügbarkeit</span><span>Meilenbedarf</span><span>Zuzahlungen</span></div>
+        <aside class="home-fieldnote" aria-label="Eigener Erfahrungsbericht">
+          <div class="home-fieldnote-top"><span>Selbst gebucht · Oktober 2026</span><span>4 Personen</span></div>
+          <p>Valencia – Düsseldorf in der Lufthansa Business Class: <em>46.364 Meilen + 330,84 €.</em></p>
+          <a class="home-text-link" href="/erfahrungsberichte/lufthansa-business-class-valencia-duesseldorf/">Zum Erfahrungsbericht <span aria-hidden="true">↗</span></a>
         </aside>
       </div>
-      <div class="home-hero-bottom" aria-label="So funktioniert der Rechner"><span>02–08 Reisende</span><span>Keine Anmeldung</span><span>Planungswerte statt Buchungsversprechen</span></div>
+      <div class="home-hero-bottom" aria-label="So funktioniert der Rechner"><span>2–8 Reisende</span><span>Keine Anmeldung</span><span>Planungswerte statt Buchungsversprechen</span></div>
+    </div>
+  </section>
+
+  <section class="home-news" id="aktuelle-daten-aktionen" aria-labelledby="home-news-title">
+    <div class="container">
+      <header class="home-section-head home-news-head"><div><p class="home-index">Aktuelle Angebote</p><h2 id="home-news-title">Meilen- und<br><em>Punkteaktionen</em></h2></div><p>Bonus, Frist und die wichtigsten Bedingungen auf einen Blick.<span class="home-dateline">Angebotsübersicht aktualisiert: {{ site.data.deals.last_updated_display | default: site.data.deals.last_checked_display }}</span></p></header>
+      {% assign today = site.time | date: '%Y-%m-%d' %}
+      <div class="home-news-list" data-current-home-deals>
+        {% assign home_active_count = 0 %}
+        {% for deal in site.data.deals.deals %}
+          {% if deal.archived %}{% continue %}{% endif %}
+          {% if deal.expires and deal.expires != '' and deal.expires < today %}{% continue %}{% endif %}
+          {% if deal.starts and deal.starts != '' and deal.starts > today %}{% continue %}{% endif %}
+          {% assign home_active_count = home_active_count | plus: 1 %}
+          <article class="home-news-row" id="{{ deal.id }}" data-deal-card data-hide-inactive data-starts="{{ deal.starts }}" data-starts-display="{{ deal.starts_display }}" data-expires="{{ deal.expires }}" data-expires-display="{{ deal.expires_display }}">
+            <div class="home-news-meta"><span>{{ deal.category | escape }}</span><span data-deal-status>{% if deal.expires %}Bis {{ deal.expires_display }}{% else %}Ohne festes Enddatum{% endif %}</span></div>
+            <div class="home-news-content"><h3>{{ deal.title | escape }}</h3><p>{{ deal.summary | escape }}</p></div>
+            <a class="home-row-link" href="/angebote/#{{ deal.id }}">Bedingungen und Details <span aria-hidden="true">↗</span></a>
+          </article>
+        {% endfor %}
+        <p data-home-deals-empty{% if home_active_count > 0 %} hidden{% endif %}>Momentan sind keine laufenden Aktionen in der Übersicht eingetragen.</p>
+      </div>
+      <p class="home-news-more"><a class="home-text-link" href="/angebote/">Alle Angebote und Archiv <span aria-hidden="true">↗</span></a></p>
+      {% include home-card-offers.html %}
+    </div>
+  </section>
+
+  <section class="home-personal" aria-labelledby="home-personal-title">
+    <div class="container home-personal-grid">
+      <div><p class="home-index">Eigene Erfahrungen</p><h2 id="home-personal-title">Mit Meilen<br><em>unterwegs</em></h2><p>Ich bin Dominik, Vater von zwei Kindern. Hier teile ich unsere tatsächlichen Buchungen und Flugsuchen in den Schulferien.</p><a class="home-text-link" href="/ueber-das-projekt/">Über das Projekt <span aria-hidden="true">↗</span></a></div>
+      <div class="home-personal-aside"><span>Praxisbeispiele</span><ul><li><a class="home-text-link" href="/erfahrungsberichte/lufthansa-business-class-valencia-duesseldorf/">Valencia: vier Business-Class-Plätze für 46.364 Meilen + 330,84 €</a></li><li><a class="home-text-link" href="/meilen-new-york-osterferien-2027/">New York in den Osterferien: Prämienflug und Kaufpreis im Vergleich</a></li><li><a class="home-text-link" href="/meilen-thailand/">Thailand: vier Plätze in der Business Class finden</a></li></ul></div>
     </div>
   </section>
 
   <section class="home-start" id="dein-einstieg" aria-labelledby="home-start-title">
     <div class="container">
-      <header class="home-section-head"><div><p class="home-index">02 <span aria-hidden="true">—</span> Dein Einstieg</p><h2 id="home-start-title">Dein Weg zum<br><em>ersten Prämienflug.</em></h2></div><p>Wenn du neu im Thema bist, führe ich dich von den Grundlagen bis zur Buchung. Du brauchst dafür weder zehn Programme noch sofort eine Kreditkarte.</p></header>
+      <header class="home-section-head"><div><p class="home-index">02 <span aria-hidden="true">—</span> Dein Einstieg</p><h2 id="home-start-title">Meilen sammeln und<br><em>Prämienflüge buchen</em></h2></div><p>Vier Schritte für Einsteiger – von der ersten Planung bis zur Buchung.</p></header>
       <nav class="home-start-path" aria-label="Dein Weg zum ersten Prämienflug">
         <a href="/meilen-sammeln/anfaenger/#verstehen"><span>01</span><strong>Verstehen</strong><small>Welche Punkte sind was – und was bringen sie?</small><span aria-hidden="true">↗</span></a>
         <a href="/meilen-sammeln/anfaenger/#planen"><span>02</span><strong>Reise planen</strong><small>Bedarf und Cashkosten für alle Personen prüfen.</small><span aria-hidden="true">↗</span></a>
         <a href="/meilen-sammeln/anfaenger/#sammeln"><span>03</span><strong>Gezielt sammeln</strong><small>Normale Ausgaben nutzen, statt Punkte zu jagen.</small><span aria-hidden="true">↗</span></a>
         <a href="/meilen-sammeln/anfaenger/#buchen"><span>04</span><strong>Suchen &amp; buchen</strong><small>Plätze bestätigen, vergleichen, erst dann transferieren.</small><span aria-hidden="true">↗</span></a>
       </nav>
-      <p class="home-start-more"><a class="home-text-link" href="/meilen-sammeln/anfaenger/">Deinen passenden Einstieg wählen <span aria-hidden="true">↗</span></a></p>
-    </div>
-  </section>
-
-  <section class="home-news" id="aktuelle-daten-aktionen" aria-labelledby="home-news-title">
-    <div class="container">
-      <header class="home-section-head home-news-head"><div><p class="home-index">03 <span aria-hidden="true">—</span> Aktueller Stand</p><h2 id="home-news-title">Was sich gerade lohnt<br><em>zu prüfen.</em></h2></div><p>Zeitlich begrenzte Boni ändern sich schnell. Ich trenne deshalb Aktionen von regulären Umrechnungskursen.<span class="home-dateline">Datenstand PAYBACK {{ site.data.offers.payback_transfer.last_checked_display }} · M&amp;M-Aktionshinweis 01.12.2026</span></p></header>
-      <div class="home-news-list">
-        <article class="home-news-row" id="miles-more-blue-dezember-2026" data-deal-card data-starts="2026-12-01" data-starts-display="01.12.2026" data-expires="2026-12-30" data-expires-display="30.12.2026"><div class="home-news-meta"><span>Miles &amp; More / Kreditkarten</span><span data-deal-status>Bis 30.12.2026</span></div><div class="home-news-content"><h3>Blue: 10.000 Meilen + 2 Lounge-Voucher + 40 Points</h3><p>Blue Business bringt sogar 20.000 Meilen plus zwei Lounge-Voucher und 40 Points. Beide kosten 5,50 € monatlich (66 € im Jahr). Die erhöhten Gold-Boni sind abgelaufen; Gold Privat und Business bieten derzeit jeweils 4.000 Meilen und 40 Points bis 31.12.2026.</p><p><small>Geprüft am 01.12.2026. Nur für berechtigte Neukunden ohne Vielfliegerstatus, Mindestvertragsdauer 12 Monate. Lounge-Voucher sind nicht übertragbar. Business nur für berechtigte geschäftliche Nutzung.</small></p></div><a class="home-row-link" href="/meilen-sammeln/miles-and-more-blue-aktion-dezember-2026/">Analyse, Meilenpreis und Bedingungen ansehen <span aria-hidden="true">↗</span></a></article>
-        <article class="home-news-row" id="new-york-osterferien-2027"><div class="home-news-meta"><span>Praxisvergleich / New York</span><span>Suche vom 01.12.2026</span></div><div class="home-news-content"><h3>New York in den Osterferien: Rund 1.800 € mit Meilen sparen?</h3><p>Für vier Personen zeigt meine Suche ab Düsseldorf 66.580 Meilen und rund 2.396 € Zuzahlungen statt 4.195,52 € für dieselben Economy-Light-Verbindungen. Auf dem Rückflug wurden nur 92 Meilen pro Erwachsenem angezeigt.</p><p><small>Rechnerische Hochrechnung, kein bestätigter Buchungsendpreis. Warum Tarifwahl, Gepäck und der genaue Cashvergleich entscheidend sind, erkläre ich im Praxisbeitrag.</small></p></div><a class="home-row-link" href="/meilen-new-york-osterferien-2027/">Zum Familienvergleich <span aria-hidden="true">↗</span></a></article>
-        <article class="home-news-row" id="miles-and-more-praemienflug-rabatt-dezember-2026" data-deal-card data-starts="2026-12-01" data-starts-display="01.12.2026" data-expires="2027-01-31" data-expires-display="31.01.2027"><div class="home-news-meta"><span>Miles &amp; More / Prämienflüge</span><span data-deal-status>Bis 31.01.2027</span></div><div class="home-news-content"><h3>Bis zu 50 % weniger Meilen für Economy-Prämienflüge</h3><p>50 % Meilenrabatt auf ausgewählte Flüge nach New York (JFK), Montreal, Boston, Charlotte, Washington D.C., Chicago, Philadelphia und Seattle. 25 % auf weitere Ziele in den USA und Kanada sowie Johannesburg und Windhoek. Reiseantritt vom 12.01. bis 30.04.2027.</p><p><small>Gerade für Familien in den Osterferien interessant. Ich prüfe zuerst vier verfügbare Plätze und vergleiche die Zuzahlungen mit regulären Ticketpreisen. Nur ausgewählte Economy-Flüge der Lufthansa Group ab berechtigten Ländern, darunter Deutschland. Steuern, Gebühren und Zuschläge bleiben separat fällig. Geprüft am 01.12.2026.</small></p></div><a class="home-row-link" href="/angebote/#miles-and-more-praemienflug-rabatt-dezember-2026" data-deal-cta>Alle Ziele und Bedingungen <span aria-hidden="true">↗</span></a></article>
-        <article class="home-news-row" id="bookbeat-milesandmore-1750-2026"><div class="home-news-meta"><span>Miles &amp; More / BookBeat</span><span>Geprüft 24.11.2026 · ohne festes Enddatum</span></div><div class="home-news-content"><h3>BookBeat: 1.750 Meilen ab rechnerisch 0,57 Cent</h3><p>21 Tage für Neukunden kostenlos testen: BookBeat bewirbt 1.750 Miles-&amp;-More-Meilen. Bei genau einem anschließenden Basis-Abomonat für 9,99 € ergibt sich rechnerisch ein Preis von rund 0,57 Cent je Meile.</p><p><small>Die Bonusbedingungen und den erforderlichen Bezahlzeitraum vor Anmeldung prüfen. Für korrektes Tracking über Miles &amp; More Online Shopping starten und die eigene Servicekartennummer angeben.</small></p></div><a class="home-row-link" href="/meilen-sammeln/bookbeat/">Rechnung und Teilnahmebedingungen <span aria-hidden="true">↗</span></a></article>
-        <article class="home-news-row" data-deal-card data-expires="2026-12-13" data-expires-display="13.12.2026, 23:59 Uhr"><div class="home-news-meta"><span>PAYBACK Amex / Winteraktion</span><span data-deal-status>Bis 13.12.2026, 23:59 Uhr</span></div><div class="home-news-content"><h3>PAYBACK Amex: bis zu 5.000 Punkte</h3><p>3.000 Punkte nach erfolgreicher Kartenausstellung plus 2.000 Punkte bei mindestens 500 € Umsatz innerhalb der ersten 2 Monate nach Kartenerhalt. Ohne Mindestumsatz bleiben es 3.000 Punkte.</p><p><small>Für den Zusatzbonus: einwandfreie Kontoführung und keine Kündigung in den ersten 12 Monaten; sonst wird der Zusatzbonus zurückgebucht. Der Werber erhält separat 2.000 Punkte. Geprüft am 01.12.2026.</small></p></div><a class="home-row-link" href="/angebote/#payback-amex-winter-2026">Bonusbedingungen und Screenshots <span aria-hidden="true">↗</span></a></article>
-        <article class="home-news-row" data-deal-card data-expires="2026-11-04" data-expires-display="04.11.2026, 23:59 Uhr"><div class="home-news-meta"><span>PAYBACK / Wunschgutschein</span><span data-deal-status>Bis 04.11.2026, 23:59 Uhr</span></div><div class="home-news-content"><h3>Wunschgutschein: neuer 10-fach-Coupon</h3><p>Coupon zuerst im eigenen PAYBACK-Konto aktivieren und anschließend über PAYBACK im Gutscheinshop einkaufen. Stornos, Retouren, Versandkosten und Bestellungen über 500 € sind ausgeschlossen.</p><p><small>Original-Coupon vom 03.11.2026. Ich prüfe vor dem Kauf den gewünschten Einlösepartner und die vollständigen Couponbedingungen.</small></p></div><a class="home-row-link" href="/meilen-sammeln/wunschgutschein/#aktionen">Coupon und Screenshot ansehen <span aria-hidden="true">↗</span></a></article>
-        <article class="home-news-row" id="amazon-payback-prime-days-oktober-2026"><div class="home-news-meta"><span>PAYBACK / Amazon</span><span>06.–07.10.2026</span></div><div class="home-news-content"><h3>Prime Deal Days: 8-fach PAYBACK Punkte bei Amazon</h3><p>Mit aktiviertem eCoupon gibt es auf berechtigte Einkäufe rechnerisch 4 PAYBACK Punkte je Euro – also 400 Punkte bei 100 €. Ich aktiviere den Coupon vor dem Einkauf, leere den Warenkorb und starte anschließend über PAYBACK zu Amazon.</p><p><small>Allgemeine Produktausschlüsse beachten. Die Extra-Punkte werden etwa eine Woche nach Aktionsende separat und zunächst gesperrt gutgeschrieben. Ich vergleiche den Bonus mit der M&amp;M-Challenge; dieselbe Bestellung plane ich nur für einen der beiden Sammelwege ein.</small></p></div><a class="home-row-link" href="/angebote/#amazon-payback-prime-days-oktober-2026">Coupon und Bedingungen ansehen <span aria-hidden="true">↗</span></a></article>
-        <article class="home-news-row" id="amazon-challenge-oktober-2026"><div class="home-news-meta"><span>Miles &amp; More / Amazon-Challenge</span><span>Oktober 2026 · eigene App-Frist prüfen</span></div><div class="home-news-content"><h3>Amazon: bis zu 5.000 Extrameilen zu den Prime Days</h3><p>Ich aktiviere zuerst die persönliche Challenge in der Miles &amp; More App und starte jeden berechtigten Einkauf über Miles &amp; More. Mehrere Einkäufe zählen zusammen: 100 € bringen insgesamt 500 Extrameilen, 1.000 € insgesamt 5.000 – zusätzlich zu den regulären Meilen.</p><p><small>Nur für berechtigte Konten und meilenfähige Einkäufe. Keine Bestellung über die Amazon-App. Mein Screenshot nennt als Ende den 13.10.2026 um 01:59 CEST; wegen abweichender Zeitangaben in den Bedingungen plane ich vorsorglich bis 12.10. Eine Kombination mit anderen M&amp;M-Sonderaktionen ist nicht zugesagt.</small></p></div><a class="home-row-link" href="/angebote/#amazon-challenge-oktober-2026">Bonusstufen, Bedingungen und Screenshots <span aria-hidden="true">↗</span></a></article>
-        {% assign today = site.time | date: '%Y-%m-%d' %}
-        {% if today <= '2026-09-30' %}
-        <article class="home-news-row"><div class="home-news-meta"><span>PAYBACK / Aktion</span><span>Bis 30.09.2026</span></div><div class="home-news-content"><h3>Wunschgutschein: 10-fach im PAYBACK Prämienshop</h3><p>500 Extra-Punkte beim 100-€-Gutschein. Ich aktiviere zuerst den Coupon, reduziere die Punkteeinlösung auf 200 Punkte und zahle den Rest in Euro. Einmal pro Kundenkonto; gültig bis 30.09.2026, 23:59 Uhr.</p></div><a class="home-row-link" href="/angebote/#wunschgutschein-praemienshop-10fach-september-2026">Coupon und Screenshots ansehen <span aria-hidden="true">↗</span></a></article>
-        {% endif %}
-        <article class="home-news-row"><div class="home-news-meta"><span>01 / Karten</span><span>Ab 13. Oktober 2026</span></div><div class="home-news-content"><h3>PAYBACK American Express PLUS</h3><p>Aus PAYBACK MAX wird PAYBACK American Express PLUS. Für 35 € im Jahr bleibt die erhöhte Sammelrate von 2 Punkten je 3 € Umsatz bis 20.000 € Jahresumsatz erhalten. Dazu kommen monatliche Extra-Punkte, Coupons und Gutscheine. Ich habe nachgerechnet, wann sich PLUS gegenüber der normalen PAYBACK Amex und der privaten Miles-&amp;-More-Kreditkarte lohnt.</p></div><a class="home-row-link" href="/meilen-sammeln/payback-amex-plus/">PAYBACK Amex PLUS ansehen <span aria-hidden="true">↗</span></a></article>
-        <article class="home-news-row"><div class="home-news-meta"><span>02 / Transfer</span><span>PAYBACK → Miles &amp; More</span></div><div class="home-news-content"><h3>Regulär {{ site.data.offers.payback_transfer.ratio_display }} ab {{ site.data.offers.payback_transfer.minimum_points }} Punkten</h3><p>Der letzte Bonus lag bei {{ site.data.offers.payback_transfer.last_bonus_percent }} % im {{ site.data.offers.payback_transfer.last_bonus_period_display }} und ist beendet. Aktueller Stand: {{ site.data.offers.payback_transfer.current_bonus_display }}. Regulär kannst du ab {{ site.data.offers.payback_transfer.minimum_points }} PAYBACK Punkten im Verhältnis {{ site.data.offers.payback_transfer.ratio_display }} zu Miles &amp; More übertragen.</p></div><a class="home-row-link" href="/meilen-sammeln/payback-transferbonus/">Transferstrategie ansehen <span aria-hidden="true">↗</span></a></article>
-
-      </div>
-      {% include home-card-offers.html %}
-      <p class="home-news-more"><a class="home-text-link" href="/angebote/">Alle aktuellen Angebote ansehen <span aria-hidden="true">↗</span></a></p>
+      <p class="home-start-more"><a class="home-text-link" href="/meilen-sammeln/anfaenger/">Zum Einsteigerratgeber <span aria-hidden="true">↗</span></a></p>
     </div>
   </section>
 
   <section class="home-method" id="so-funktioniert-es" aria-labelledby="home-method-title">
     <div class="container">
-      <header class="home-section-head"><div><p class="home-index">04 <span aria-hidden="true">—</span> Mein Vorgehen</p><h2 id="home-method-title">Erst die Reise.<br><em>Dann die Punkte.</em></h2></div><p>Die Beispiele stammen aus echten Suchen. Sie zeigen, welche Fragen ich kläre, bevor ich Punkte übertrage oder eine Karte beantrage.</p></header>
+      <header class="home-section-head"><div><p class="home-index">04 <span aria-hidden="true">—</span> Mein Vorgehen</p><h2 id="home-method-title">Prämienflüge<br><em>richtig vergleichen</em></h2></div><p>Drei Beispiele aus eigenen Flugsuchen und meiner Punktesammlung.</p></header>
       <div class="home-method-grid">
         <article class="home-method-item"><a class="home-method-image" href="/images/thailand_award_bc_dus_bkk_2027.png" aria-label="Prämienflugsuche Düsseldorf nach Bangkok in voller Größe ansehen"><img src="/images/thailand_award_bc_dus_bkk_2027.png" alt="Miles-and-More-Prämienflugsuche Düsseldorf Bangkok" loading="lazy"></a><div class="home-method-body"><span class="home-method-number">01 / Verfügbarkeit</span><h3>Gibt es genügend Plätze?</h3><p>Ein Preis in der Suche hilft wenig, wenn du vier Sitze auf demselben Flug brauchst.</p><a class="home-text-link" href="/vier-praemienflug-plaetze-finden/">Mehrere Award-Plätze finden <span aria-hidden="true">↗</span></a></div></article>
-        <article class="home-method-item"><a class="home-method-image" href="/images/new-york-ba-avios-4-personen.png" aria-label="British-Airways-Prämienflugbeispiel in voller Größe ansehen"><img src="/images/new-york-ba-avios-4-personen.png" alt="British-Airways-Prämienflugbeispiel nach New York" loading="lazy"></a><div class="home-method-body"><span class="home-method-number">02 / Familienpreis</span><h3>Was kostet die ganze Reise?</h3><p>Ich rechne Meilen und Zuzahlungen für alle zusammen und vergleiche mit dem Cashpreis.</p><a class="home-text-link" href="/meilen-new-york/">Cash- und Awardpreise vergleichen <span aria-hidden="true">↗</span></a></div></article>
-        <article class="home-method-item"><a class="home-method-image" href="/images/amexMR_übersicht_large.png" aria-label="American-Express-Punkteübersicht in voller Größe ansehen"><img src="/images/amexMR_übersicht_large.png" alt="American-Express-Punkteaktivitäten" loading="lazy"></a><div class="home-method-body"><span class="home-method-number">03 / Sammelweg</span><h3>Welche Punkte fehlen noch?</h3><p>Erst mit dem konkreten Ziel zeigt sich, ob PAYBACK, Amex oder direkte Meilen passen.</p><a class="home-text-link" href="/meilen-sammeln/">Sammelwege vergleichen <span aria-hidden="true">↗</span></a></div></article>
+        <article class="home-method-item"><a class="home-method-image" href="/images/new-york-ba-avios-4-personen.png" aria-label="British-Airways-Prämienflugbeispiel in voller Größe ansehen"><img src="/images/new-york-ba-avios-4-personen.png" alt="British-Airways-Prämienflugbeispiel nach New York" loading="lazy"></a><div class="home-method-body"><span class="home-method-number">02 / Familienpreis</span><h3>Was kostet die ganze Reise?</h3><p>Meilen und Zuzahlungen für alle Reisenden mit dem Ticketpreis vergleichen.</p><a class="home-text-link" href="/meilen-new-york/">Cash- und Awardpreise vergleichen <span aria-hidden="true">↗</span></a></div></article>
+        <article class="home-method-item"><a class="home-method-image" href="/images/amexMR_übersicht_large.png" aria-label="American-Express-Punkteübersicht in voller Größe ansehen"><img src="/images/amexMR_übersicht_large.png" alt="American-Express-Punkteaktivitäten" loading="lazy"></a><div class="home-method-body"><span class="home-method-number">03 / Sammelweg</span><h3>Welche Punkte fehlen noch?</h3><p>PAYBACK, Amex und direkte Meilen passend zum Reiseziel vergleichen.</p><a class="home-text-link" href="/meilen-sammeln/">Sammelwege vergleichen <span aria-hidden="true">↗</span></a></div></article>
       </div>
     </div>
-  </section>
-
-  <section class="home-personal" aria-labelledby="home-personal-title">
-    <div class="container home-personal-grid"><div><p class="home-index">Hinter dem Rechner</p><h2 id="home-personal-title">Ich plane selbst<br><em>für vier.</em></h2><p>Ich bin Dominik, Vater von zwei Kindern. Mich interessiert, ob eine Familienreise mit Meilen wirklich funktioniert: in den Schulferien, mit vier Sitzplätzen, Zuzahlungen und genug Vorlauf. Für unseren Rückflug aus Valencia habe ich 46.364 Meilen und 330,84 € für vier Business-Class-Plätze eingesetzt. <a class="home-text-link" href="/erfahrungsberichte/lufthansa-business-class-valencia-duesseldorf/">Mein Business-Class-Prämienflug ab Valencia</a></p><a class="home-text-link" href="/ueber-das-projekt/">Mehr über das Projekt <span aria-hidden="true">↗</span></a></div><div class="home-personal-aside"><span>Was ich immer mitdenke</span><ol><li>Verfügbare Sitze sind nicht gleich ein buchbarer Familienflug.</li><li>Steuern und Zuschläge gehören in jede Rechnung.</li><li>Meilen sind nicht automatisch kostenloses Fliegen.</li></ol></div></div>
   </section>
 
   <section class="home-links" aria-labelledby="home-links-title">
-    <div class="container"><header class="home-section-head"><div><p class="home-index">Weiterlesen</p><h2 id="home-links-title">Wo möchtest du<br><em>einsteigen?</em></h2></div></header>
+    <div class="container"><header class="home-section-head"><div><p class="home-index">Weiterlesen</p><h2 id="home-links-title">Rechner und<br><em>Ratgeber</em></h2></div></header>
       <div class="home-link-list">
         <a href="/rechner/"><span>01</span><span><strong>Prämienflug-Rechner für Familien</strong><small>Meilenbedarf, Lücke, Sammelzeit und Dealwert prüfen.</small></span><span aria-hidden="true">↗</span></a>
         <a href="/meilen-sammeln/payback-transferbonus/"><span>02</span><span><strong>PAYBACK Transferbonus</strong><small>Wann sich Warten auf einen Bonus lohnt.</small></span><span aria-hidden="true">↗</span></a>
-        <a href="/meilen-sammeln/"><span>03</span><span><strong>Meilen sammeln</strong><small>PAYBACK, Amex, Miles &amp; More und alltagstaugliche Wege.</small></span><span aria-hidden="true">↗</span></a>
-        <a href="/amex-oder-payback/"><span>04</span><span><strong>Amex oder PAYBACK?</strong><small>Welcher Punkteweg besser zu deiner Reise passt.</small></span><span aria-hidden="true">↗</span></a>
-        <a href="/meilen-thailand/"><span>05</span><span><strong>Beispiel: Thailand mit Meilen</strong><small>Ein Praxisbeispiel für Familien.</small></span><span aria-hidden="true">↗</span></a>
+        <a href="/amex-meilen-umrechnen/"><span>03</span><span><strong>Amex Punkte umrechnen</strong><small>Membership Rewards in Airline-Meilen umrechnen.</small></span><span aria-hidden="true">↗</span></a>
+        <a href="/meilen-sammeln/"><span>04</span><span><strong>Meilen sammeln</strong><small>PAYBACK, Amex, Miles &amp; More und alltagstaugliche Wege.</small></span><span aria-hidden="true">↗</span></a>
+        <a href="/amex-oder-payback/"><span>05</span><span><strong>Amex oder PAYBACK?</strong><small>Welcher Punkteweg besser zu deiner Reise passt.</small></span><span aria-hidden="true">↗</span></a>
+        <a href="/meilen-thailand/"><span>06</span><span><strong>Beispiel: Thailand mit Meilen</strong><small>Ein Praxisbeispiel für Familien.</small></span><span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
 
-  <section class="home-final" aria-labelledby="home-final-title"><div class="container home-final-grid"><div><p class="home-index">Dein nächster Schritt</p><h2 id="home-final-title">Mach aus der Idee<br><em>einen Reiseplan.</em></h2><p>Prüfe kostenlos, wie viele Meilen ihr als Familie braucht, was bis zum Reisemonat noch fehlt und wie sich die Einlösung gegenüber einem Cashflug einordnet.</p></div><a class="home-button" href="/rechner/">Zum Prämienflug-Rechner <span aria-hidden="true">↗</span></a></div></section>
+  <section class="home-final" aria-labelledby="home-final-title"><div class="container home-final-grid"><div><p class="home-index">Dein nächster Schritt</p><h2 id="home-final-title">Meilenbedarf<br><em>jetzt berechnen</em></h2><p>Für 2 bis 8 Reisende.</p></div><a class="home-button" href="/rechner/">Zum Prämienflug-Rechner <span aria-hidden="true">↗</span></a></div></section>
   <div class="home-disclaimer"><div class="container"><strong>Transparenz:</strong> Ich nutze selbst verschiedene Karten- und Punkteprogramme und gebe hier meine persönliche Einordnung wieder. Affiliate-Links kennzeichne ich. Kreditkarten sollten nur genutzt werden, wenn die Abrechnung vollständig und pünktlich bezahlt wird. Ich gebe keine Finanz-, Steuer- oder Rechtsberatung und mache keine individuellen Produktempfehlungen.</div></div>
 </div>
