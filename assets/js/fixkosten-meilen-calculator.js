@@ -26,6 +26,7 @@
   };
 
   const parseValue = (value, fallback = 0) => {
+    if (value == null || String(value).trim() === '') return fallback;
     const parsed = Number(String(value ?? '').replace(',', '.'));
     return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
   };
