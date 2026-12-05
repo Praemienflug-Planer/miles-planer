@@ -1,6 +1,6 @@
 /* Active top-level navigation marker.
    Loaded after layout.css so these rules intentionally override the older marker placement. */
-.main-nav > .nav-item > .nav-link[aria-current="page"] {
+.main-nav > .nav-item > .nav-link:is([aria-current="page"],[aria-current="true"]) {
   position: relative;
   isolation: isolate;
   color: #f8fbff;
@@ -10,7 +10,7 @@
   text-shadow: 0 2px 4px rgba(7, 17, 31, 0.98);
 }
 
-.main-nav > .nav-item > .nav-link[aria-current="page"]::before {
+.main-nav > .nav-item > .nav-link:is([aria-current="page"],[aria-current="true"])::before {
   content: "";
   position: absolute;
   left: 50%;
@@ -27,14 +27,14 @@
 }
 
 @media (max-width: 900px) {
-  .main-nav > .nav-item > .nav-link[aria-current="page"] {
+  .main-nav > .nav-item > .nav-link:is([aria-current="page"],[aria-current="true"]) {
     margin: 0;
     padding: 30px 12px 9px;
     border-color: rgba(96, 165, 250, 0.58);
     background: linear-gradient(180deg, rgba(37, 99, 235, 0.2), rgba(16, 28, 47, 0.94));
   }
 
-  .main-nav > .nav-item > .nav-link[aria-current="page"]::before {
+  .main-nav > .nav-item > .nav-link:is([aria-current="page"],[aria-current="true"])::before {
     left: 22px;
     top: 3px;
     width: 40px;
@@ -42,4 +42,11 @@
     transform: none;
     opacity: 0.9;
   }
+}
+
+/* Keep the rightmost desktop dropdown within the viewport. */
+@media (min-width: 901px) {
+  .main-nav > .nav-item:last-child > .nav-dropdown { left: auto; right: 0; transform: translateY(6px); }
+  .main-nav > .nav-item:last-child:hover > .nav-dropdown,
+  .main-nav > .nav-item:last-child:focus-within > .nav-dropdown { transform: translateY(0); }
 }
