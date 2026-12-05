@@ -257,7 +257,7 @@ canonical: "https://praemienflug-planer.de/amex-meilen-umrechnen/"
     document.getElementById('mrBadge').textContent=p.name;
     document.getElementById('mrTitle').textContent=`${fmt(n)} MR → ${fmt(out)} ${p.unit}`;
     document.getElementById('mrText').textContent=indirect
-      ? 'Rechenweg: Membership Rewards → PAYBACK (3:1) → Miles & More (regulär 1:1). Kein direkter Amex-Transfer. Verfügbarkeit und Transferbedingungen vorab prüfen.'
+      ? 'Rechnerischer Kurs: Membership Rewards → PAYBACK (3:1) → Miles & More (1:1). Kein direkter Transfer. '+(out<200?'Unter 200 PAYBACK Punkten ist der reguläre Weitertransfer allein aus diesem Betrag nicht möglich. ':'')+'Mindestmengen und Schritte beider Transfers vorab prüfen.'
       : 'Vor dem Transfer Verfügbarkeit, benötigte Menge, mögliche Mindesttransfers sowie Steuern und Gebühren prüfen.';
     document.getElementById('mrUnits').textContent=`${fmt(out)} ${p.unit}`;
     document.getElementById('mrRatio').textContent=p.ratio;
@@ -287,7 +287,7 @@ canonical: "https://praemienflug-planer.de/amex-meilen-umrechnen/"
     const [cash,fees,mr]=inputs.map(el=>Number(el.value));
     const output=document.getElementById('mrValueResult');
     output.hidden=false;
-    if(inputs.some(el=>el.value.trim()==='')||![cash,fees,mr].every(Number.isFinite)||cash<0||fees<0||mr<=0||!Number.isInteger(mr)){
+    if(inputs.some(el=>el.value.trim()==='')||![cash,fees,mr].every(Number.isFinite)||cash<0||fees<0||mr<=0||!Number.isSafeInteger(mr)){
       output.textContent='Bitte Ticketpreis, Zuzahlungen und eine positive ganze MR-Punktzahl eingeben.';
       return;
     }
