@@ -1,8 +1,12 @@
+{% assign nav_rechner_active = false %}
+{% if page.url == '/rechner/' or page.url == '/tools/' or page.url == '/amex-meilen-umrechnen/' %}{% assign nav_rechner_active = true %}{% endif %}
+{% assign nav_reiseziele_active = false %}
+{% if page.url == '/reiseziele/' or page.url == '/meilen-thailand/' or page.url == '/meilen-new-york/' or page.url == '/meilen-new-york-osterferien-2027/' or page.url == '/florida-mit-meilen/' or page.url == '/meilen-sammeln/payback-mallorca/' or page.url contains '/erfahrungsberichte/' %}{% assign nav_reiseziele_active = true %}{% endif %}
 {% assign nav_meilen_active = false %}
-{% if page.url contains '/meilen-sammeln/' and page.url != '/meilen-sammeln/payback-mallorca/' %}{% assign nav_meilen_active = true %}{% endif %}
-{% if page.url == '/amex-oder-payback/' %}{% assign nav_meilen_active = true %}{% endif %}
-{% assign nav_tools_active = false %}
-{% if page.url == '/tools/' or page.url == '/amex-meilen-umrechnen/' %}{% assign nav_tools_active = true %}{% endif %}
+{% if page.url contains '/meilen-sammeln/' or page.url == '/amex-oder-payback/' or page.url == '/kreditkarten-link/' %}{% assign nav_meilen_active = true %}{% endif %}
+{% if nav_reiseziele_active %}{% assign nav_meilen_active = false %}{% endif %}
+{% assign nav_planung_active = false %}
+{% if page.url == '/praemienfluege-familie/' or page.url == '/meilen-sammeln-familie/' or page.url == '/miles-and-more-meilenpooling-familie/' or page.url == '/childs-award-flight-kinder-meilen/' or page.url == '/meilen-fuer-familienmitglieder-einloesen/' or page.url == '/business-class-familie-meilen/' or page.url == '/business-class-mit-kindern/' or page.url == '/premium-economy-mit-kindern/' or page.url == '/premium-economy-oder-business-class/' or page.url == '/meilen-business-class/' or page.url == '/vier-praemienflug-plaetze-finden/' or page.url == '/praemienflug-steuern-gebuehren/' or page.url == '/faq/' %}{% assign nav_planung_active = true %}{% endif %}
 <header class="site-header">
   <div class="container nav">
     <a class="brand" href="/" aria-label="Startseite Prämienflug-Planer">
@@ -13,92 +17,44 @@
       <span></span><span></span><span></span>
     </button>
     <nav id="site-navigation" class="main-nav" aria-label="Hauptnavigation">
-      <div class="nav-item"><a class="nav-link" href="/rechner/"{% if page.url == '/rechner/' %} aria-current="page"{% endif %}>Rechner</a></div>
-      <div class="nav-item"><a class="nav-link" href="/angebote/"{% if page.url == '/angebote/' %} aria-current="page"{% endif %}>Angebote</a></div>
-
-      <div class="nav-item has-dropdown">
-        <a class="nav-link" href="/meilen-sammeln/"{% if nav_meilen_active %} aria-current="page"{% endif %}>Meilen sammeln</a>
-        <button class="submenu-toggle" type="button" aria-label="Untermenü Meilen sammeln öffnen" aria-expanded="false">⌄</button>
-        <div class="nav-dropdown nav-mega">
-          <div class="nav-group">
-            <span class="nav-group-title">Start &amp; Strategie</span>
-            <a href="/meilen-sammeln/">Übersicht</a>
-            <a href="/meilen-sammeln/anfaenger/">Kostenlos starten</a>
-            <a href="/meilen-sammeln/fixkosten-meilen/">Fixkosten &amp; Alltagsausgaben</a>
-            <a href="/amex-oder-payback/">Amex oder PAYBACK?</a>
-          </div>
-          <div class="nav-group">
-            <span class="nav-group-title">Programme</span>
-            <a href="/meilen-sammeln/payback/">PAYBACK</a>
-            <a href="/meilen-sammeln/amex/">Amex Membership Rewards</a>
-            <a href="/meilen-sammeln/miles-and-more/">Miles &amp; More</a>
-            <a href="/meilen-sammeln/revolut-revpoints/">Revolut &amp; RevPoints</a>
-          </div>
-          <div class="nav-group">
-            <span class="nav-group-title">Kreditkarten</span>
-            <a href="/meilen-sammeln/amex-kreditkarten/">Amex Kreditkarten</a>
-            <a href="/meilen-sammeln/miles-and-more-kreditkarte/">Miles &amp; More Kreditkarte</a>
-            <a href="/meilen-sammeln/eurowings-kreditkarte/">Eurowings Kreditkarte</a>
-            <a href="/kreditkarten-link/">Kartenlink anfragen</a>
-          </div>
-          <div class="nav-group">
-            <span class="nav-group-title">Booster &amp; Transfer</span>
-            <a href="/meilen-sammeln/payback-punkte-miles-and-more/">PAYBACK → Miles &amp; More</a>
-            <a href="/meilen-sammeln/payback-transferbonus/">PAYBACK Transferbonus</a>
-            <a href="/meilen-sammeln/wunschgutschein/">Wunschgutschein</a>
-            <a href="/meilen-sammeln/zeitschriftenabo/">Zeitschriftenabo-Meilen</a>
-          </div>
+      <div class="nav-item has-dropdown"><a class="nav-link" href="/rechner/"{% if page.url == '/rechner/' %} aria-current="page"{% elsif nav_rechner_active %} aria-current="true"{% endif %}>Rechner</a>
+        <button class="submenu-toggle" type="button" aria-label="Untermenü Rechner öffnen" aria-expanded="false" aria-controls="nav-submenu-0">⌄</button>
+        <div class="nav-dropdown" id="nav-submenu-0">
+          <a href="/tools/"{% if page.url == '/tools/' %} aria-current="page"{% endif %}>Alle Rechner</a>
+          <a href="/amex-meilen-umrechnen/#mr-rechner"{% if page.url == '/amex-meilen-umrechnen/#mr-rechner' %} aria-current="page"{% endif %}>Amex Punkte umrechnen</a>
+          <a href="/meilen-sammeln/fixkosten-meilen/#rechner"{% if page.url == '/meilen-sammeln/fixkosten-meilen/#rechner' %} aria-current="page"{% endif %}>Fixkosten-Meilenrechner</a>
         </div>
       </div>
-
-      <div class="nav-item has-dropdown">
-        <a class="nav-link" href="/praemienfluege-familie/"{% if page.url == '/praemienfluege-familie/' or page.url == '/meilen-sammeln-familie/' or page.url == '/miles-and-more-meilenpooling-familie/' or page.url == '/childs-award-flight-kinder-meilen/' or page.url == '/meilen-fuer-familienmitglieder-einloesen/' or page.url == '/business-class-familie-meilen/' or page.url == '/business-class-mit-kindern/' or page.url == '/premium-economy-mit-kindern/' %} aria-current="page"{% endif %}>Familien</a>
-        <button class="submenu-toggle" type="button" aria-label="Untermenü Familien öffnen" aria-expanded="false">⌄</button>
-        <div class="nav-dropdown">
-          <a href="/praemienfluege-familie/">Prämienflüge für Familien</a>
-          <a href="/meilen-sammeln-familie/">Meilen sammeln als Familie</a>
-          <a href="/miles-and-more-meilenpooling-familie/">Miles &amp; More Meilenpooling</a>
-          <a href="/childs-award-flight-kinder-meilen/">Child’s Award Flight</a>
-          <a href="/meilen-fuer-familienmitglieder-einloesen/">Meilen für Familie einlösen</a>
-          <a href="/business-class-familie-meilen/">Business Class als Familie</a>
-          <a href="/business-class-mit-kindern/">Business Class mit Kindern</a>
-          <a href="/premium-economy-mit-kindern/">Premium Economy mit Kindern</a>
+      <div class="nav-item"><a class="nav-link" href="/angebote/"{% if page.url == '/angebote/' %} aria-current="page"{% elsif page.url == '/angebote/' %} aria-current="true"{% endif %}>Angebote</a>
+      </div>
+      <div class="nav-item has-dropdown"><a class="nav-link" href="/meilen-sammeln/"{% if page.url == '/meilen-sammeln/' %} aria-current="page"{% elsif nav_meilen_active %} aria-current="true"{% endif %}>Meilen sammeln</a>
+        <button class="submenu-toggle" type="button" aria-label="Untermenü Meilen sammeln öffnen" aria-expanded="false" aria-controls="nav-submenu-2">⌄</button>
+        <div class="nav-dropdown" id="nav-submenu-2">
+          <a href="/meilen-sammeln/anfaenger/"{% if page.url == '/meilen-sammeln/anfaenger/' %} aria-current="page"{% endif %}>Für Anfänger</a>
+          <a href="/meilen-sammeln/payback/"{% if page.url == '/meilen-sammeln/payback/' %} aria-current="page"{% endif %}>PAYBACK</a>
+          <a href="/meilen-sammeln/amex/"{% if page.url == '/meilen-sammeln/amex/' %} aria-current="page"{% endif %}>Amex Membership Rewards</a>
+          <a href="/meilen-sammeln/miles-and-more/"{% if page.url == '/meilen-sammeln/miles-and-more/' %} aria-current="page"{% endif %}>Miles &amp; More</a>
+          <a href="/meilen-sammeln/amex-kreditkarten/"{% if page.url == '/meilen-sammeln/amex-kreditkarten/' %} aria-current="page"{% endif %}>Amex Kreditkarten</a>
+          <a href="/meilen-sammeln/miles-and-more-kreditkarte/"{% if page.url == '/meilen-sammeln/miles-and-more-kreditkarte/' %} aria-current="page"{% endif %}>Miles &amp; More Kreditkarten</a>
+          <a href="/meilen-sammeln/payback-transferbonus/"{% if page.url == '/meilen-sammeln/payback-transferbonus/' %} aria-current="page"{% endif %}>PAYBACK Transferbonus</a>
         </div>
       </div>
-
-      <div class="nav-item has-dropdown">
-        <a class="nav-link" href="/meilen-thailand/"{% if page.url == '/meilen-thailand/' or page.url == '/meilen-new-york/' or page.url == '/florida-mit-meilen/' or page.url == '/meilen-sammeln/payback-mallorca/' %} aria-current="page"{% endif %}>Reiseziele</a>
-        <button class="submenu-toggle" type="button" aria-label="Untermenü Reiseziele öffnen" aria-expanded="false">⌄</button>
-        <div class="nav-dropdown">
-          <a href="/meilen-thailand/">Thailand mit Meilen</a>
-          <a href="/meilen-sammeln/payback-mallorca/">Mallorca mit PAYBACK</a>
-          <a href="/meilen-new-york/">New York mit Meilen</a>
-          <a href="/florida-mit-meilen/">Florida mit Meilen</a>
+      <div class="nav-item has-dropdown"><a class="nav-link" href="/praemienfluege-familie/"{% if page.url == '/praemienfluege-familie/' %} aria-current="page"{% elsif nav_planung_active %} aria-current="true"{% endif %}>Reiseplanung</a>
+        <button class="submenu-toggle" type="button" aria-label="Untermenü Reiseplanung öffnen" aria-expanded="false" aria-controls="nav-submenu-3">⌄</button>
+        <div class="nav-dropdown" id="nav-submenu-3">
+          <a href="/meilen-sammeln-familie/"{% if page.url == '/meilen-sammeln-familie/' %} aria-current="page"{% endif %}>Meilen sammeln als Familie</a>
+          <a href="/vier-praemienflug-plaetze-finden/"{% if page.url == '/vier-praemienflug-plaetze-finden/' %} aria-current="page"{% endif %}>4 Prämienflug-Plätze finden</a>
+          <a href="/premium-economy-oder-business-class/"{% if page.url == '/premium-economy-oder-business-class/' %} aria-current="page"{% endif %}>Reiseklassen vergleichen</a>
+          <a href="/praemienflug-steuern-gebuehren/"{% if page.url == '/praemienflug-steuern-gebuehren/' %} aria-current="page"{% endif %}>Steuern &amp; Gebühren</a>
+          <a href="/faq/"{% if page.url == '/faq/' %} aria-current="page"{% endif %}>Häufige Fragen</a>
         </div>
       </div>
-
-      <div class="nav-item has-dropdown">
-        <a class="nav-link" href="/meilen-business-class/"{% if page.url == '/meilen-business-class/' or page.url == '/premium-economy-oder-business-class/' or page.url == '/vier-praemienflug-plaetze-finden/' or page.url == '/praemienflug-steuern-gebuehren/' or page.url == '/faq/' %} aria-current="page"{% endif %}>Ratgeber</a>
-        <button class="submenu-toggle" type="button" aria-label="Untermenü Ratgeber öffnen" aria-expanded="false">⌄</button>
-        <div class="nav-dropdown">
-          <a href="/meilen-business-class/">Business Class mit Meilen</a>
-          <a href="/premium-economy-oder-business-class/">Premium Economy oder Business?</a>
-          <a href="/vier-praemienflug-plaetze-finden/">4 Prämienflug-Plätze finden</a>
-          <a href="/praemienflug-steuern-gebuehren/">Steuern &amp; Gebühren</a>
-          <a href="/faq/">FAQ</a>
-        </div>
-      </div>
-
-      <div class="nav-item has-dropdown">
-        <a class="nav-link" href="/tools/"{% if nav_tools_active %} aria-current="page"{% endif %}>Tools</a>
-        <button class="submenu-toggle" type="button" aria-label="Untermenü Tools öffnen" aria-expanded="false">⌄</button>
-        <div class="nav-dropdown">
-          <a href="/tools/">Alle Tools</a>
-          <a href="/rechner/">Prämienflug-Rechner</a>
-          <a href="/meilen-sammeln/fixkosten-meilen/#rechner">Fixkosten-Meilenrechner</a>
-          <a href="/meilen-sammeln/revolut-revpoints/#rechner">RevPoints-Rechner</a>
-          <a href="/amex-meilen-umrechnen/#mr-rechner">Amex Punkte umrechnen</a>
-          <a href="/meilen-sammeln/zeitschriftenabo/#abo-rechner">Zeitschriftenabo-Meilenrechner</a>
+      <div class="nav-item has-dropdown"><a class="nav-link" href="/reiseziele/"{% if page.url == '/reiseziele/' %} aria-current="page"{% elsif nav_reiseziele_active %} aria-current="true"{% endif %}>Reiseziele</a>
+        <button class="submenu-toggle" type="button" aria-label="Untermenü Reiseziele öffnen" aria-expanded="false" aria-controls="nav-submenu-4">⌄</button>
+        <div class="nav-dropdown" id="nav-submenu-4">
+          <a href="/reiseziele/#erfahrungsberichte"{% if page.url == '/reiseziele/#erfahrungsberichte' %} aria-current="page"{% endif %}>Eigene Erfahrungsberichte</a>
+          <a href="/meilen-thailand/"{% if page.url == '/meilen-thailand/' %} aria-current="page"{% endif %}>Thailand</a>
+          <a href="/meilen-new-york/"{% if page.url == '/meilen-new-york/' %} aria-current="page"{% endif %}>New York</a>
         </div>
       </div>
     </nav>
