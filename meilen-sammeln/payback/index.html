@@ -9,25 +9,11 @@ canonical: "https://praemienflug-planer.de/meilen-sammeln/payback/"
 
 {% include payback-current-offer.html %}
 
-<section class="section alt" id="sammelhebel">
-  <div class="container">
-    <div class="cta-box cta-primary">
-      <div>
-        <p class="eyebrow">Meine Sammelstrategie</p>
-        <h2>PAYBACK zuerst im Alltag sammeln – erst später zu Miles &amp; More übertragen</h2>
-        <p class="footer-text">Für mich liegen die größten Hebel bei aktivierten Coupons, ohnehin geplanten Einkäufen, passenden Wunschgutschein-Aktionen und gegebenenfalls der PAYBACK American Express. Den Transfer zu Miles & More behandle ich erst als nächsten Schritt, wenn Ziel und Meilenbedarf klar sind.</p>
-        <p class="footer-text"><strong>Transfer-Stand {{ site.data.offers.payback_transfer.last_checked_display }}:</strong> Regulär können ab {{ site.data.offers.payback_transfer.minimum_points_display }} Punkte im Verhältnis {{ site.data.offers.payback_transfer.ratio_display }} zu Miles & More übertragen werden. Aktuell gilt {{ site.data.offers.payback_transfer.current_bonus_display }}; der {{ site.data.offers.payback_transfer.last_bonus_percent }}-%-Transferbonus aus {{ site.data.offers.payback_transfer.last_bonus_period_display }} ist beendet.</p>
-        <p class="footer-text">PAYBACK nennt für die Gutschrift bis zu 5 Werktage. Das optionale Meilen-Abo überträgt verfügbare Punkte automatisch zweimal im Jahr, Anfang März und Anfang September – deshalb würde ich es nur aktivieren, wenn dieser Automatismus wirklich gewollt ist.</p>
-      </div>
-      <a class="btn btn-primary" href="#alltag">So sammle ich PAYBACK Punkte</a>
-    </div>
-  </div>
-</section>
+<section class="section alt" id="sammelhebel"><div class="container"><div class="cta-box cta-primary"><div><h2>Vom Einkauf zur Punktegutschrift</h2><p class="footer-text">Coupons vor dem Einkauf aktivieren, den Endpreis vergleichen und danach kontrollieren, ob die Punkte gutgeschrieben wurden. Für die spätere Umwandlung gibt es eine <a href="/meilen-sammeln/payback-punkte-miles-and-more/">Transfer-Anleitung</a> und eine <a href="/meilen-sammeln/payback-transferbonus/">Übersicht zu Transferboni</a>.</p></div><a class="btn btn-primary" href="#alltag">Sammelwege ansehen</a></div></div></section>
 
 <section class="section">
   <div class="container seo-layout">
     <article class="seo-content">
-      {% include payback/schnelle-antwort.html %}
       {% include payback/wegweiser.html %}
       {% include payback/alltag.html %}
       {% include payback/coupons.html %}
