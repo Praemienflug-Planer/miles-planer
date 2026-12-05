@@ -8,7 +8,29 @@
   const ratios = { 'Miles & More':'1:1', Avios:'5:4 über British Airways', 'Flying Blue':'5:4', KrisFlyer:'3:2' };
   const durations = { 'Miles & More':'bis zu 5 Werktage', Avios:'bis zu 1 Werktag', 'Flying Blue':'bis zu 1 Werktag', KrisFlyer:'bis zu 15 Werktage' };
   const rows = () => window.MILES_PLANNER_AWARD_RATES?.rates || [];
-  const state = { cashEdited:false, taxesEdited:false };
+  const state = { cashEdited:false, taxesEdited:false, program:null };
+  const balances = new Map();
+  function syncProgram() {
+    const next = $('program').value, prev = state.program;
+    if (prev === next) return;
+    if (prev !== null) {
+      balances.set(prev, { native:$('nativePoints').value, bonus:$('bonus').value });
+      balances.set(sourceNames[prev], { source:$('sourcePoints').value, monthly:$('monthlyPoints').value });
+      const saved = balances.get(next), source = balances.get(sourceNames[next]);
+      $('nativePoints').value = saved?.native ?? '0';
+      $('bonus').value = saved?.bonus ?? '0';
+      $('sourcePoints').value = source?.source ?? '0';
+      $('monthlyPoints').value = source?.monthly ?? '0';
+      $('contextHint').textContent = 'Meilenprogramm gewechselt. Punktestände werden nach Währung getrennt gehalten; prüfe die Eingaben und Transferannahmen.';
+      $('contextHint').hidden = false;
+    }
+    state.program = next;
+  }
+  function resetQuote() {
+    $('actualMilesPp').value = '';
+    state.cashEdited = false;
+    state.taxesEdited = false;
+  }
 
   function rateFor() { return rows().find(r => r.ziel === $('destination').value && r.programm === $('program').value && r.klasse === $('cabin').value); }
   function seasonFactor(rate) { return Number(rate[$('season').value === 'Ferien' ? 'faktorFerien' : $('season').value === 'Hauptreisezeit' ? 'faktorHauptsaison' : 'faktorNebensaison']); }
@@ -91,7 +113,7 @@
     const result = FamilyPlanner.calculate(input, rate);
     const error = $('inputError');
     error.hidden = !result.error; error.textContent = result.error || '';
-    if (result.error) { $('mobileStatusText').textContent = 'Eingaben prüfen'; $('resultContent').innerHTML = '<p>Prüfe die markierten Eingaben. Sobald sie gültig sind, erscheint der Vergleich hier.</p>'; renderProgramCards(); return; }
+    if (result.error) { $('mobileStatusText').textContent = 'Eingaben prüfen'; $('resultContent').innerHTML = '<p>Prüfe die Eingaben. Sobald sie gültig sind, erscheint der Vergleich hier.</p>'; renderProgramCards(); return; }
     const realistic = result.rows[1];
     const fixedChart = input.program === 'Miles & More' && rate.seasonFactorMode === 'miles-only' && result.rows.every(s => s.needed === realistic.needed);
     $('mobileStatusText').textContent = `${fmt(realistic.needed)} ${input.program === 'Avios' ? 'Avios' : 'Meilen'} · ${realistic.light === 'green' ? 'Grün' : realistic.light === 'amber' ? 'Gelb' : 'Rot'}`;
@@ -108,10 +130,10 @@
     const lowMilesWarning = result.actualQuote && (realistic.needed / result.persons) <= 1000 ? ' Auffällig geringer Meilenpreis: Der rechnerische Centwert pro Meile kann dadurch extrem hoch wirken, ohne dass das Angebot ein guter Deal sein muss. Vergleiche unbedingt den vollständigen Cashpreis, Gepäck und Tarifbedingungen.' : '';
     const feeWarning = realistic.net < 0 ? `Kaufticket ${euro(-realistic.net)} günstiger: Beim Award zahlst du mehr und setzt zusätzlich Meilen ein. Diese Einlösung ist gegenüber dem vergleichbaren Kaufticket wirtschaftlich schlechter.` : realistic.net === 0 ? 'Kein Preisvorteil: Der Award kostet bar genau so viel wie das Kaufticket, erfordert aber zusätzlich Meilen.' : realistic.feeSharePct >= 50 ? `Hoher Geldanteil: Die Zuzahlungen machen rund ${fmt(realistic.feeSharePct)} % des vergleichbaren Cashpreises aus. Prüfe dringend einen bezahlten Flug oder andere Programme/Airlines.` : 'Der Preisvorteil vor Bewertung deiner Meilen ist positiv; prüfe trotzdem Routing, Gepäck, Tarif und Verfügbarkeit.';
     $('resultContent').innerHTML = `<div class="focus-result"><span class="overline">${result.actualQuote ? 'DEIN MANUELL EINGEGEBENES ANGEBOT' : fixedChart ? 'CHART-ANKER FÜR DIE FAMILIE' : 'REALISTISCHER FAMILIENBEDARF'}</span><strong>${fmt(realistic.needed)} ${input.program === 'Miles & More' ? 'Meilen' : input.program === 'Avios' ? 'Avios' : 'Meilen'}</strong><p>${fmt(result.persons)} Personen · Hin- und Rückflug · ${leadText}</p></div>
-      <div class="metric-line"><div class="metric"><span>Heute verfügbar*</span><strong>${fmt(result.available)}</strong></div><div class="metric"><span>Bis zur Reise*</span><strong>${fmt(result.projected)}</strong></div><div class="metric"><span>Realistische Lücke</span><strong>${fmt(realistic.gap)}</strong></div></div>
+      <div class="metric-line"><div class="metric"><span>Heute nach Transfer*</span><strong>${fmt(result.available)}</strong></div><div class="metric"><span>Bis zur Reise*</span><strong>${fmt(result.projected)}</strong></div><div class="metric"><span>Realistische Lücke</span><strong>${fmt(realistic.gap)}</strong></div></div>
       ${scenarios}
       <div class="deal-box"><h3>Der Cashvergleich</h3><div class="deal-grid"><div><span>Cashpreis gesamt</span><strong>${euro(realistic.cash)}</strong></div><div><span>Award-Zuzahlung gesamt</span><strong>${euro(realistic.taxes)}</strong></div><div><span>${realistic.net < 0 ? 'Kaufticket günstiger um' : 'Geldersparnis vor Meileneinsatz'}</span><strong>${euro(Math.abs(realistic.net))}</strong></div><div><span>Rechnerisch pro Meile</span><strong>${realistic.valueCt === null ? '—' : realistic.valueCt <= 0 ? 'kein positiver Wert' : `${decimal(realistic.valueCt)} ct`}</strong></div></div><p class="fee-alert">${feeWarning}${manualFeesWarning}${lowMilesWarning}</p><p>Dealwert = (Cashpreis − gesamte Award-Zuzahlungen) ÷ eingesetzte Meilen × 100. Diese Differenz ist keine Nettoersparnis gegenüber einem Nullwert für Meilen: Die eingesetzten Meilen haben selbst einen Wert. Vergleiche dieselbe Strecke, Klasse, Gepäck und Tarifbedingungen.</p></div>
-      <div class="result-foot"><strong>Meine Einordnung:</strong> ${transferNote}${source} → ${input.program}: ${ratio}, Mindesttransfer ${fmt(result.min)} Punkte. ${childNote}<p>* Bereits vorhandene ${input.program} Meilen plus nur transferierbare ${source} Punkte; monatliche Punkte werden bis zum Reisemonat hochgerechnet. Die Ampel bewertet rechnerische Punkte und Zeitpuffer, nicht Verfügbarkeit. Bei Flying Blue können Light, Standard und Flex verschiedene Leistungen enthalten. Datenbasis für Award-Meilen: Planungsmatrix 10.05.2026, teils kalibriert 26.08.2026. Gebührenbasis: ältere Planungswerte, zwei Lufthansa-Referenzen vom 05.10.2026 (Prüfung 26.10.2026). Weitere Erhöhungen können noch nicht enthalten sein. Kein Liveangebot. Die automatische Gebührenvorgabe ist in allen drei Szenarien gleich; du kannst sie manuell überschreiben.</p></div>`;
+      <div class="result-foot"><strong>Meine Einordnung:</strong> ${transferNote}${source} → ${input.program}: ${ratio}, Mindesttransfer ${fmt(result.min)} Punkte. ${childNote}<p>* Bereits vorhandene ${input.program} Meilen plus nur transferierbare ${source} Punkte; monatliche Punkte werden bis zum Reisemonat hochgerechnet. Die Ampel bewertet rechnerische Punkte und Zeitpuffer bis zum Reisemonat, nicht den möglichen früheren Buchungszeitpunkt oder die Verfügbarkeit. Bei Flying Blue können Light, Standard und Flex verschiedene Leistungen enthalten. Datenbasis für Award-Meilen: Planungsmatrix 10.05.2026, teils kalibriert 26.08.2026. Gebührenbasis: ältere Planungswerte, zwei Lufthansa-Referenzen vom 05.10.2026 (Prüfung 26.10.2026). Weitere Erhöhungen können noch nicht enthalten sein. Kein Liveangebot. Die automatische Gebührenvorgabe ist in allen drei Szenarien gleich; du kannst sie manuell überschreiben.</p></div>`;
     renderProgramCards();
   }
   function init() {
@@ -120,13 +142,16 @@
     $('travelMonth').min = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}`;
     if ($('travelMonth').value < $('travelMonth').min) $('travelMonth').value = `${today.getFullYear()+2}-07`;
     applyLinkPrefill();
-    $('cashPp').addEventListener('input', () => { state.cashEdited = true; render(); });
-    $('taxesPp').addEventListener('input', () => { state.taxesEdited = true; render(); });
+    // Prefill must not relabel the illustrative PAYBACK balance as Membership Rewards.
+    if ($('program').value !== 'Miles & More') { $('nativePoints').value = '0'; $('sourcePoints').value = '0'; $('monthlyPoints').value = '0'; }
+    syncProgram();
+    $('cashPp').addEventListener('input', () => { state.cashEdited = true; $('cashHint').textContent = 'Dein manuell eingetragener Vergleichspreis'; render(); });
+    $('taxesPp').addEventListener('input', () => { state.taxesEdited = true; $('taxesHint').textContent = 'Deine manuell eingetragene Gesamtzuzahlung je Person (Roundtrip)'; render(); });
     $('plannerForm').addEventListener('input', e => { if (e.target.id !== 'cashPp' && e.target.id !== 'taxesPp' && !suggestedPriceFields.has(e.target.id)) render(); });
-    $('plannerForm').addEventListener('change', e => { if (suggestedPriceFields.has(e.target.id)) { if (e.target.id !== 'season') $('actualMilesPp').value = ''; setSuggestedPrice(); } render(); });
+    $('plannerForm').addEventListener('change', e => { if (suggestedPriceFields.has(e.target.id)) { syncProgram(); resetQuote(); setSuggestedPrice(); } render(); });
     $('plannerForm').addEventListener('submit', e => e.preventDefault());
-    $('mmAirline').addEventListener('change', () => { $('actualMilesPp').value = ''; setSuggestedPrice(); render(); });
-    $('programCards').addEventListener('click', e => { const button = e.target.closest('[data-program]'); if (!button) return; $('actualMilesPp').value = ''; $('program').value = button.dataset.program; setSuggestedPrice(); render(); $('planen').scrollIntoView({ behavior: 'smooth' }); $('program').focus({ preventScroll:true }); });
+    $('mmAirline').addEventListener('change', () => { resetQuote(); setSuggestedPrice(); render(); });
+    $('programCards').addEventListener('click', e => { const button = e.target.closest('[data-program]'); if (!button) return; if ($('program').value !== button.dataset.program) { $('program').value = button.dataset.program; syncProgram(); resetQuote(); setSuggestedPrice(); } render(); $('planen').scrollIntoView({ behavior: 'smooth' }); $('program').focus({ preventScroll:true }); });
     setSuggestedPrice(); render();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
