@@ -77,7 +77,7 @@ schema_json: |
 
   <section class="home-news" id="aktuelle-daten-aktionen" aria-labelledby="home-news-title">
     <div class="container">
-      <header class="home-section-head home-news-head"><div><p class="home-index">Aktuelle Angebote</p><h2 id="home-news-title">Drei aktuelle<br><em>Top-Aktionen</em></h2></div><p>Ausgewählte Aktionen mit hinterlegtem Enddatum. Alle weiteren Angebote und Bedingungen findest du in der Übersicht.<span class="home-dateline">Angebotsübersicht aktualisiert: {{ site.data.deals.last_updated_display | default: site.data.deals.last_checked_display }}</span></p></header>
+      <header class="home-section-head home-news-head"><div><p class="home-index">Aktuelle Angebote</p><h2 id="home-news-title">Aktuelle<br><em>Top-Aktionen</em></h2></div><p>Ausgewählte Aktionen mit hinterlegtem Enddatum. Alle weiteren Angebote und Bedingungen findest du in der Übersicht.<span class="home-dateline">Angebotsübersicht aktualisiert: {{ site.data.deals.last_updated_display | default: site.data.deals.last_checked_display }}</span></p></header>
       {% assign today = site.time | date: '%Y-%m-%d' %}
       <div class="home-news-list" data-current-home-deals>
         {% assign home_active_count = 0 %}
