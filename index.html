@@ -11,8 +11,12 @@ twitter_description: "Prüfe kostenlos, ob deine Meilen für eine Familienreise 
 og_image: "/assets/og/og-home.jpg"
 extra_js:
   - "/assets/js/deals-status.js?v=20261205-archive"
+  - "/assets/data/rechner-award-rates.js?v=20261026-fees"
+  - "/assets/data/rechner-award-calibration-mm-20260826.js?v=20260826-mm-calibration-1"
+  - "/assets/js/family-planner-engine.js?v=20261205-validation"
+  - "/assets/js/home-mini-planner.js?v=20261205-1"
 extra_css:
-  - "/assets/css/home.css?v=20260916-guided-start-1"
+  - "/assets/css/home.css?v=20261205-mini"
 schema_json: |
   {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://praemienflug-planer.de/#website","url":"https://praemienflug-planer.de/","name":"Prämienflug-Planer","inLanguage":"de-DE"},{"@type":"Organization","@id":"https://praemienflug-planer.de/#organization","name":"Prämienflug-Planer","url":"https://praemienflug-planer.de/","sameAs":["https://www.instagram.com/praemienflug_planer/"]},{"@type":"SoftwareApplication","name":"Prämienflug-Planer","url":"https://praemienflug-planer.de/","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"de-DE"}]}
 ---
@@ -26,46 +30,24 @@ schema_json: |
           <h1 id="home-title">Prämienflug-Rechner<br><em>für Familien</em></h1>
           <p class="home-hero-question">Wie viele Meilen braucht ihr für euren Urlaub?</p>
           <p class="home-hero-copy">Berechne Meilenbedarf, fehlende Punkte, Sammelzeit und den Wert deiner Einlösung für 2 bis 8 Reisende. Kostenlos, ohne Anmeldung.</p>
-          <div class="home-hero-actions"><a class="home-button" href="/rechner/" data-event="start_calculator">Meilenbedarf berechnen <span aria-hidden="true">↗</span></a><a class="home-text-link" href="/meilen-sammeln/anfaenger/">Neu hier? So funktioniert’s <span aria-hidden="true">↗</span></a></div>
+          <div class="home-hero-actions"><a class="home-text-link" href="/meilen-sammeln/anfaenger/">Neu hier? So funktioniert’s <span aria-hidden="true">↗</span></a></div>
         </div>
-        <aside class="home-fieldnote" aria-label="Eigener Erfahrungsbericht">
-          <div class="home-fieldnote-top"><span>Selbst gebucht · Oktober 2026</span><span>4 Personen</span></div>
-          <p>Valencia – Düsseldorf in der Lufthansa Business Class: <em>46.364 Meilen + 330,84 €.</em></p>
-          <a class="home-text-link" href="/erfahrungsberichte/lufthansa-business-class-valencia-duesseldorf/">Zum Erfahrungsbericht <span aria-hidden="true">↗</span></a>
-        </aside>
+        <form class="home-mini-planner" id="home-mini-planner" action="/rechner/" method="get" aria-label="Schnellcheck Meilenbedarf">
+          <h2>Meilenbedarf im Schnellcheck</h2>
+          <div class="home-mini-fields">
+            <label class="home-mini-wide">Reiseziel<select name="ziel"><option value="Thailand" selected>Thailand</option><option value="Japan">Japan</option><option value="Malediven">Malediven</option><option value="Südafrika">Südafrika</option><option value="USA East">USA Ostküste</option><option value="USA West">USA Westküste</option><option value="Dubai">Dubai</option></select></label>
+            <label>Erwachsene<select name="erwachsene"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label>
+            <label>Kinder (2–11 Jahre)<select name="kinder"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+            <label>Reiseklasse<select name="klasse"><option value="Premium Economy">Premium Economy</option><option value="Business" selected>Business Class</option></select></label>
+            <label>Meilenprogramm<select name="programm"><option value="Miles &amp; More" selected>Miles &amp; More</option><option value="Avios">Avios</option><option value="Flying Blue">Flying Blue</option><option value="KrisFlyer">KrisFlyer</option></select></label>
+          </div>
+          <input type="hidden" name="reisezeit" value="ferien"><input type="hidden" name="quelle" value="startseite-mini">
+          <div class="home-mini-result" aria-live="polite"><small>Geschätzter Gesamtbedarf · Hin &amp; zurück · Ferien</small><output id="home-mini-output">Im vollständigen Rechner prüfen</output><small id="home-mini-detail">Planungswerte, keine Livepreise.</small></div>
+          <button type="submit" class="home-button" data-event="start_calculator">Vollständige Reise berechnen <span aria-hidden="true">↗</span></button>
+          <p class="home-mini-note">Keine Live-Verfügbarkeit. Zuzahlungen, Punktestand und Sammelzeit im vollständigen Rechner prüfen.</p>
+        </form>
       </div>
       <div class="home-hero-bottom" aria-label="So funktioniert der Rechner"><span>2–8 Reisende</span><span>Keine Anmeldung</span><span>Planungswerte statt Buchungsversprechen</span></div>
-    </div>
-  </section>
-
-  <section class="home-news" id="aktuelle-daten-aktionen" aria-labelledby="home-news-title">
-    <div class="container">
-      <header class="home-section-head home-news-head"><div><p class="home-index">Aktuelle Angebote</p><h2 id="home-news-title">Meilen- und<br><em>Punkteaktionen</em></h2></div><p>Bonus, Frist und die wichtigsten Bedingungen auf einen Blick.<span class="home-dateline">Angebotsübersicht aktualisiert: {{ site.data.deals.last_updated_display | default: site.data.deals.last_checked_display }}</span></p></header>
-      {% assign today = site.time | date: '%Y-%m-%d' %}
-      <div class="home-news-list" data-current-home-deals>
-        {% assign home_active_count = 0 %}
-        {% for deal in site.data.deals.deals %}
-          {% if deal.archived %}{% continue %}{% endif %}
-          {% if deal.expires and deal.expires != '' and deal.expires < today %}{% continue %}{% endif %}
-          {% if deal.starts and deal.starts != '' and deal.starts > today %}{% continue %}{% endif %}
-          {% assign home_active_count = home_active_count | plus: 1 %}
-          <article class="home-news-row" id="{{ deal.id }}" data-deal-card data-hide-inactive data-starts="{{ deal.starts }}" data-starts-display="{{ deal.starts_display }}" data-expires="{{ deal.expires }}" data-expires-display="{{ deal.expires_display }}">
-            <div class="home-news-meta"><span>{{ deal.category | escape }}</span><span data-deal-status>{% if deal.expires %}Bis {{ deal.expires_display }}{% else %}Ohne festes Enddatum{% endif %}</span></div>
-            <div class="home-news-content"><h3>{{ deal.title | escape }}</h3><p>{{ deal.summary | escape }}</p></div>
-            <a class="home-row-link" href="/angebote/#{{ deal.id }}">Bedingungen und Details <span aria-hidden="true">↗</span></a>
-          </article>
-        {% endfor %}
-        <p data-home-deals-empty{% if home_active_count > 0 %} hidden{% endif %}>Momentan sind keine laufenden Aktionen in der Übersicht eingetragen.</p>
-      </div>
-      <p class="home-news-more"><a class="home-text-link" href="/angebote/">Alle Angebote und Archiv <span aria-hidden="true">↗</span></a></p>
-      {% include home-card-offers.html %}
-    </div>
-  </section>
-
-  <section class="home-personal" aria-labelledby="home-personal-title">
-    <div class="container home-personal-grid">
-      <div><p class="home-index">Eigene Erfahrungen</p><h2 id="home-personal-title">Mit Meilen<br><em>unterwegs</em></h2><p>Ich bin Dominik, Vater von zwei Kindern. Hier teile ich unsere tatsächlichen Buchungen und Flugsuchen in den Schulferien.</p><a class="home-text-link" href="/reiseziele/">Alle Reisebeispiele <span aria-hidden="true">↗</span></a> <a class="home-text-link" href="/ueber-das-projekt/">Über das Projekt <span aria-hidden="true">↗</span></a></div>
-      <div class="home-personal-aside"><span>Praxisbeispiele</span><ul><li><a class="home-text-link" href="/erfahrungsberichte/lufthansa-business-class-valencia-duesseldorf/">Valencia: vier Business-Class-Plätze für 46.364 Meilen + 330,84 €</a></li><li><a class="home-text-link" href="/meilen-new-york-osterferien-2027/">New York in den Osterferien: Prämienflug und Kaufpreis im Vergleich</a></li><li><a class="home-text-link" href="/meilen-thailand/">Thailand: vier Plätze in der Business Class finden</a></li></ul></div>
     </div>
   </section>
 
@@ -84,28 +66,45 @@ schema_json: |
 
   <section class="home-method" id="so-funktioniert-es" aria-labelledby="home-method-title">
     <div class="container">
-      <header class="home-section-head"><div><p class="home-index">04 <span aria-hidden="true">—</span> Mein Vorgehen</p><h2 id="home-method-title">Prämienflüge<br><em>richtig vergleichen</em></h2></div><p>Drei Beispiele aus eigenen Flugsuchen und meiner Punktesammlung.</p></header>
-      <div class="home-method-grid">
-        <article class="home-method-item"><a class="home-method-image" href="/images/thailand_award_bc_dus_bkk_2027.png" aria-label="Prämienflugsuche Düsseldorf nach Bangkok in voller Größe ansehen"><img src="/images/thailand_award_bc_dus_bkk_2027.png" alt="Miles-and-More-Prämienflugsuche Düsseldorf Bangkok" loading="lazy"></a><div class="home-method-body"><span class="home-method-number">01 / Verfügbarkeit</span><h3>Gibt es genügend Plätze?</h3><p>Ein Preis in der Suche hilft wenig, wenn du vier Sitze auf demselben Flug brauchst.</p><a class="home-text-link" href="/vier-praemienflug-plaetze-finden/">Mehrere Award-Plätze finden <span aria-hidden="true">↗</span></a></div></article>
-        <article class="home-method-item"><a class="home-method-image" href="/images/new-york-ba-avios-4-personen.png" aria-label="British-Airways-Prämienflugbeispiel in voller Größe ansehen"><img src="/images/new-york-ba-avios-4-personen.png" alt="British-Airways-Prämienflugbeispiel nach New York" loading="lazy"></a><div class="home-method-body"><span class="home-method-number">02 / Familienpreis</span><h3>Was kostet die ganze Reise?</h3><p>Meilen und Zuzahlungen für alle Reisenden mit dem Ticketpreis vergleichen.</p><a class="home-text-link" href="/meilen-new-york/">Cash- und Awardpreise vergleichen <span aria-hidden="true">↗</span></a></div></article>
-        <article class="home-method-item"><a class="home-method-image" href="/images/amexMR_übersicht_large.png" aria-label="American-Express-Punkteübersicht in voller Größe ansehen"><img src="/images/amexMR_übersicht_large.png" alt="American-Express-Punkteaktivitäten" loading="lazy"></a><div class="home-method-body"><span class="home-method-number">03 / Sammelweg</span><h3>Welche Punkte fehlen noch?</h3><p>PAYBACK, Amex und direkte Meilen passend zum Reiseziel vergleichen.</p><a class="home-text-link" href="/meilen-sammeln/">Sammelwege vergleichen <span aria-hidden="true">↗</span></a></div></article>
+      <header class="home-section-head"><div><p class="home-index">03 — Praxis</p><h2 id="home-method-title">Echte Buchungen<br><em>und Flugsuchen</em></h2></div><p>Vier Reisende, konkrete Zahlen und dokumentierte Beispiele.</p></header>
+      <div class="home-method-grid home-proof-grid">
+        <article class="home-method-item"><a class="home-method-image" href="/erfahrungsberichte/lufthansa-business-class-valencia-duesseldorf/"><img src="/images/valencia/buchung.webp" alt="Buchungsübersicht unserer Lufthansa-Reise ab Valencia" loading="lazy" decoding="async"></a><div class="home-method-body"><span class="home-method-number">Tatsächlich gebucht · Oktober 2026</span><h3>Valencia – Düsseldorf</h3><p><strong>46.364 Meilen + 330,84 €</strong> für vier Personen in der Lufthansa Business Class.</p><a class="home-text-link" href="/erfahrungsberichte/lufthansa-business-class-valencia-duesseldorf/">Erfahrungsbericht lesen ↗</a></div></article>
+        <article class="home-method-item"><a class="home-method-image" href="/meilen-new-york/"><img src="/images/new-york-flying-blue-award-hinflug-4-personen.png" alt="Dokumentierte Flying-Blue-Suche für vier Personen nach New York" loading="lazy" decoding="async"></a><div class="home-method-body"><span class="home-method-number">Flugsuche · 29.05.2026 · keine Buchung</span><h3>Düsseldorf – New York</h3><p><strong>619.500 Meilen + 3.117,40 €</strong> für vier Personen in Business hin und zurück. Warum sich der Rückflug im Vergleich als teuer erwies.</p><a class="home-text-link" href="/meilen-new-york/">Preisvergleich ansehen ↗</a></div></article>
       </div>
+      <p class="home-news-more"><a class="home-text-link" href="/reiseziele/">Alle Reisebeispiele ↗</a></p>
     </div>
   </section>
 
-  <section class="home-links" aria-labelledby="home-links-title">
-    <div class="container"><header class="home-section-head"><div><p class="home-index">Weiterlesen</p><h2 id="home-links-title">Rechner und<br><em>Ratgeber</em></h2></div></header>
-      <div class="home-link-list">
-        <a href="/rechner/"><span>01</span><span><strong>Prämienflug-Rechner für Familien</strong><small>Meilenbedarf, Lücke, Sammelzeit und Dealwert prüfen.</small></span><span aria-hidden="true">↗</span></a>
-        <a href="/meilen-sammeln/payback-transferbonus/"><span>02</span><span><strong>PAYBACK Transferbonus</strong><small>Wann sich Warten auf einen Bonus lohnt.</small></span><span aria-hidden="true">↗</span></a>
-        <a href="/amex-meilen-umrechnen/"><span>03</span><span><strong>Amex Punkte umrechnen</strong><small>Membership Rewards in Airline-Meilen umrechnen.</small></span><span aria-hidden="true">↗</span></a>
-        <a href="/meilen-sammeln/"><span>04</span><span><strong>Meilen sammeln</strong><small>PAYBACK, Amex, Miles &amp; More und alltagstaugliche Wege.</small></span><span aria-hidden="true">↗</span></a>
-        <a href="/amex-oder-payback/"><span>05</span><span><strong>Amex oder PAYBACK?</strong><small>Welcher Punkteweg besser zu deiner Reise passt.</small></span><span aria-hidden="true">↗</span></a>
-        <a href="/meilen-thailand/"><span>06</span><span><strong>Beispiel: Thailand mit Meilen</strong><small>Ein Praxisbeispiel für Familien.</small></span><span aria-hidden="true">↗</span></a>
+  <section class="home-news" id="aktuelle-daten-aktionen" aria-labelledby="home-news-title">
+    <div class="container">
+      <header class="home-section-head home-news-head"><div><p class="home-index">Aktuelle Angebote</p><h2 id="home-news-title">Drei aktuelle<br><em>Top-Aktionen</em></h2></div><p>Ausgewählte Aktionen mit hinterlegtem Enddatum. Alle weiteren Angebote und Bedingungen findest du in der Übersicht.<span class="home-dateline">Angebotsübersicht aktualisiert: {{ site.data.deals.last_updated_display | default: site.data.deals.last_checked_display }}</span></p></header>
+      {% assign today = site.time | date: '%Y-%m-%d' %}
+      <div class="home-news-list" data-current-home-deals>
+        {% assign home_active_count = 0 %}
+        {% for deal in site.data.deals.deals %}
+          {% if deal.archived or deal.home_exclude %}{% continue %}{% endif %}
+          {% unless deal.expires and deal.expires != '' %}{% continue %}{% endunless %}
+          {% if home_active_count >= 3 %}{% break %}{% endif %}
+          {% if deal.expires and deal.expires != '' and deal.expires < today %}{% continue %}{% endif %}
+          {% if deal.starts and deal.starts != '' and deal.starts > today %}{% continue %}{% endif %}
+          {% assign home_active_count = home_active_count | plus: 1 %}
+          <article class="home-news-row" id="{{ deal.id }}" data-deal-card data-hide-inactive data-starts="{{ deal.starts }}" data-starts-display="{{ deal.starts_display }}" data-expires="{{ deal.expires }}" data-expires-display="{{ deal.expires_display }}">
+            <div class="home-news-meta"><span>{{ deal.category | escape }}</span><span data-deal-status>{% if deal.expires %}Bis {{ deal.expires_display }}{% else %}Ohne festes Enddatum{% endif %}</span></div>
+            <div class="home-news-content"><h3>{{ deal.home_title | default: deal.title | escape }}</h3>{% if deal.home_summary %}<p>{{ deal.home_summary | escape }}</p>{% endif %}</div>
+            <a class="home-row-link" href="/angebote/#{{ deal.id }}">Bedingungen und Details <span aria-hidden="true">↗</span></a>
+          </article>
+        {% endfor %}
+        <p data-home-deals-empty{% if home_active_count > 0 %} hidden{% endif %}>Momentan sind keine laufenden Aktionen in der Übersicht eingetragen.</p>
       </div>
+      <p class="home-news-more"><a class="home-text-link" href="/angebote/">Alle Angebote und Archiv <span aria-hidden="true">↗</span></a></p>
     </div>
   </section>
 
-  <section class="home-final" aria-labelledby="home-final-title"><div class="container home-final-grid"><div><p class="home-index">Dein nächster Schritt</p><h2 id="home-final-title">Meilenbedarf<br><em>jetzt berechnen</em></h2><p>Für 2 bis 8 Reisende.</p></div><a class="home-button" href="/rechner/">Zum Prämienflug-Rechner <span aria-hidden="true">↗</span></a></div></section>
+  <section class="home-links home-card-section" aria-label="Kreditkarten und weitere Rechner"><div class="container">
+      {% include home-card-offers.html %}
+      <p class="home-news-more"><a class="home-text-link" href="/tools/">Alle Rechner ↗</a> &nbsp; <a class="home-text-link" href="/meilen-sammeln/">Alle Sammelwege ↗</a> &nbsp; <a class="home-text-link" href="/amex-oder-payback/">Amex oder PAYBACK? ↗</a></p>
+    </div></section>
+
+  <section class="home-personal" aria-labelledby="home-personal-title"><div class="container"><p class="home-index">Über das Projekt</p><h2 id="home-personal-title">Wer steckt dahinter?</h2><p>Ich bin Dominik, Vater von zwei Kindern. Hier teile ich unsere Buchungen und dokumentierten Flugsuchen in den Schulferien.</p><a class="home-text-link" href="/ueber-das-projekt/">Über das Projekt ↗</a></div></section>
   <div class="home-disclaimer"><div class="container"><strong>Transparenz:</strong> Ich nutze selbst verschiedene Karten- und Punkteprogramme und gebe hier meine persönliche Einordnung wieder. Affiliate-Links kennzeichne ich. Kreditkarten sollten nur genutzt werden, wenn die Abrechnung vollständig und pünktlich bezahlt wird. Ich gebe keine Finanz-, Steuer- oder Rechtsberatung und mache keine individuellen Produktempfehlungen.</div></div>
 </div>
