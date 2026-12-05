@@ -11,14 +11,14 @@
     { key: 'real', title: 'Realistisch', detail: 'mittlerer Planungswert' },
     { key: 'cons', title: 'Vorsichtig', detail: 'höherer Planungswert' }
   ];
-  function whole(value) { const n = Number(value); return Number.isInteger(n) && n >= 0 ? n : NaN; }
+  function whole(value) { const n = Number(value); return Number.isSafeInteger(n) && n >= 0 ? n : NaN; }
   function converted(source, program, bonus = 0) {
     const points = whole(source), pct = Number(bonus);
     if (!Number.isFinite(points) || !Number.isFinite(pct) || pct < 0 || pct > 100 || !RATIOS[program]) return NaN;
     if (points < MINIMUMS[program]) return 0;
     const transferable = Math.floor(points / STEPS[program]) * STEPS[program];
     const [numerator, denominator] = RATIOS[program];
-    return Math.floor((transferable * numerator / denominator) * (1 + pct / 100));
+    return Math.floor((transferable * numerator / denominator) * (100 + pct) / 100);
   }
   function monthsBetween(now, year, month) {
     const y = Number(year), m = Number(month);
@@ -40,10 +40,10 @@
   }
   function calculate(input, rate, now = new Date()) {
     const adults = whole(input.adults), children = whole(input.children), native = whole(input.nativePoints), source = whole(input.sourcePoints), monthly = whole(input.monthlyPoints);
-    if (String(input.cashPp).trim() === '' || String(input.taxesPp).trim() === '') return { error: 'Bitte Cashpreis und die gesamte Award-Zuzahlung aus der Buchung eintragen. Ohne Zuzahlung ist kein seriöser Preisvergleich möglich.' };
+    if ([input.cashPp, input.taxesPp].some(v => v == null || String(v).trim() === '')) return { error: 'Bitte Cashpreis und die gesamte Award-Zuzahlung aus der Buchung eintragen. Ohne Zuzahlung ist kein seriöser Preisvergleich möglich.' };
     const cashPp = Number(input.cashPp), taxesPp = Number(input.taxesPp), bonus = Number(input.bonus);
     if (!rate || !RATIOS[input.program]) return { error: 'Bitte Ziel, Reiseklasse und Programm wählen.' };
-    if (![adults, children, native, source, monthly, cashPp, taxesPp, bonus].every(Number.isFinite) || adults < 1 || adults + children < 2 || adults + children > 8 || cashPp < 0 || taxesPp < 0 || bonus < 0 || bonus > 100) return { error: 'Bitte gültige Werte eintragen: 2–8 Personen, mindestens ein Erwachsener und keine negativen Beträge.' };
+    if ([input.adults, input.children, input.nativePoints, input.sourcePoints, input.monthlyPoints, input.bonus].some(v => v == null || String(v).trim() === '') || ![adults, children, native, source, monthly, cashPp, taxesPp, bonus].every(Number.isFinite) || adults < 1 || adults + children < 2 || adults + children > 8 || cashPp < 0 || taxesPp < 0 || bonus < 0 || bonus > 100) return { error: 'Bitte alle Felder ausfüllen (0, wenn keine Punkte vorhanden sind). 2–8 Personen, mindestens ein Erwachsener und keine negativen Beträge.' };
     // Bei einem vom Nutzer gefundenen Angebot gibt der Wert die Meilen pro Person für den Roundtrip an.
     // Für diesen Modus niemals pauschale Programm-Kinderrabatte oder Saisonfaktoren anwenden.
     const manualMilesRaw = String(input.actualMilesPp ?? '').trim();
@@ -54,6 +54,7 @@
     const persons = adults + children;
     const factor = input.season === 'Ferien' ? Number(rate.faktorFerien) : input.season === 'Hauptreisezeit' ? Number(rate.faktorHauptsaison) : Number(rate.faktorNebensaison);
     const childShare = input.program === 'Flying Blue' ? adults + 0.75 * children : persons;
+    if (!Number.isFinite(factor) || factor <= 0 || SCENARIOS.some(s => !Number.isFinite(Number(rate[s.key + 'MilesRtPp'])) || Number(rate[s.key + 'MilesRtPp']) <= 0)) return { error: 'Für diese Auswahl fehlen gültige Planungswerte.' };
     const available = native + converted(source, input.program, bonus);
     const projected = native + converted(source + monthly * lead, input.program, bonus);
     const rows = SCENARIOS.map(s => {
