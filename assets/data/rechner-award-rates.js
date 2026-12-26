@@ -1,11 +1,19 @@
 (() => {
   const dataStand = "10.05.2026";
-  const gebuehrenPruefung = "26.10.2026";
-  // Für M&M-Lufthansa-Group nur konkrete, recherchierte Roundtrip-Beispiele.
-  // Keine Livepreise, keine universellen Routentarife und keine Partnerairline-Gebühren.
+  const gebuehrenPruefung = "26.12.2026";
+  // Lufthansa-Group-Planungswerte; keine Livepreise oder Partnerairline-Gebühren.
+  // Referenzen unterscheiden historische Gesamtpreise und gerundete Hochrechnungen.
+  const usaQuelle = "https://meilenoptimieren.com/miles-and-more-zuzahlungen/";
+  const usaBusiness = { betrag: 1830, strecke: "Frankfurt–New York", kabine: "Business", datum: "15.12.2026", quelle: usaQuelle, geschaetzt: true, basis: "Rund 1.002 € für den Hinflug und 827 € für den Rückflug bei gemeinsamer Buchung ab Deutschland; als Return-Planungswert gerundet." };
+  const usaPremium = { betrag: 1000, strecke: "Frankfurt–New York", kabine: "Premium Economy", datum: "15.12.2026", quelle: usaQuelle, geschaetzt: true, basis: "Dokumentierter Hinflug 570,56 €; Return geschätzt aus zweimal 392,50 € internationalem Zuschlag, 21 € Umweltzuschlag und rund 185 € Steuern/Gebühren (Business-Vergleich als Orientierung). Kein verifizierter Premium-Economy-Returnpreis." };
   const gebuehrenReferenzen = {
-    "USA East|Business": { betrag: 1696.39, strecke: "Berlin–New York", kabine: "Business", datum: "05.10.2026", quelle: "https://reisetopia.de/news/lufthansa-group-zuschlaege-praemienfluege/" },
-    "Japan|Business": { betrag: 799.13, strecke: "Frankfurt–Tokio", kabine: "Business", datum: "05.10.2026", quelle: "https://reisetopia.de/news/lufthansa-group-zuschlaege-praemienfluege/" }
+    "USA East|Business": usaBusiness,
+    "USA West|Business": { ...usaBusiness, basis: usaBusiness.basis + " Auf die Westküste übertragen, da die untersuchten USA-Direktflüge dieselben Hinflugzuzahlungen zeigen; Rückflug nicht gesondert geprüft." },
+    "USA East|Premium Economy": usaPremium,
+    "USA West|Premium Economy": { ...usaPremium, basis: usaPremium.basis + " Als Orientierung auf die Westküste übertragen." },
+    "Südafrika|Business": { betrag: 1050, strecke: "Frankfurt–Kapstadt", kabine: "Business", datum: "19.12.2026", quelle: "https://reisetopia.de/news/miles-more-zuschlaege-erhoehung/", geschaetzt: true, basis: "845 € Airline-Zuschläge für Hin und Rückflug plus pauschal rund 200 € geschätzte Steuern/Gebühren; gerundet. Kein bestätigter Gesamtpreis." },
+    "Thailand|Business": { betrag: 1260, strecke: "Deutschland–Bangkok", kabine: "Business", datum: "03.12.2026", quelle: "https://reisetopia.de/deals/miles-more-award-deutschland-bangkok/", geschaetzt: true, basis: "Zweimal rund 630 € berichtete Zuzahlung pro Richtung, vor der fünften Erhöhung; aktueller Returnpreis nicht geprüft." },
+    "Japan|Business": { betrag: 799.13, strecke: "Frankfurt–Tokio", kabine: "Business", datum: "05.10.2026", quelle: "https://reisetopia.de/news/lufthansa-group-zuschlaege-praemienfluege/", basis: "Historische Roundtrip-Stichprobe vom Oktober; keine aktuelle Gesamtzuzahlung nach der Dezember-Erhöhung verifiziert." }
   };
 
   const factors = {
@@ -60,19 +68,19 @@
       },
       "Südafrika": {
         "Premium Economy": [80000, 100000, 120000, 420, 550, 750, 1500],
-        "Business": [150000, 185000, 220000, 700, 900, 1200, 3300]
+        "Business": [150000, 185000, 220000, 950, 1050, 1300, 3300]
       },
       "Thailand": {
         "Premium Economy": [90000, 110000, 130000, 450, 550, 700, 1600],
-        "Business": [170000, 200000, 240000, 700, 850, 1100, 3500]
+        "Business": [170000, 200000, 240000, 1050, 1260, 1500, 3500]
       },
       "USA East": {
-        "Premium Economy": [70000, 90000, 110000, 380, 500, 650, 1300],
-        "Business": [112000, 150000, 180000, 600, 1696.39, 1950, 2800]
+        "Premium Economy": [70000, 90000, 110000, 900, 1000, 1200, 1300],
+        "Business": [112000, 150000, 180000, 1700, 1830, 2100, 2800]
       },
       "USA West": {
-        "Premium Economy": [80000, 100000, 120000, 420, 550, 750, 1500],
-        "Business": [140000, 175000, 210000, 650, 850, 1100, 3300]
+        "Premium Economy": [80000, 100000, 120000, 900, 1000, 1200, 1500],
+        "Business": [140000, 175000, 210000, 1700, 1830, 2100, 3300]
       }
     },
 
@@ -211,7 +219,7 @@
   window.MILES_PLANNER_AWARD_RATES = {
     dataStand,
     gebuehrenPruefung,
-    source: "Grundmatrix: Planungswerte vom 10.05.2026. M&M-Gebührenreferenzen Berlin–New York und Frankfurt–Tokio vom 05.10.2026; am 26.10.2026 geprüft. Für die neue Travel-Dealz-Meldung vom 26.10. liegen noch keine verifizierten Einzelbeträge vor. Alle anderen Gebühren bleiben ältere Schätzwerte, keine Live-Verfügbarkeiten.",
+    source: "Grundmatrix: Planungswerte vom 10.05.2026. Gebühren am 26.12.2026 geprüft: gerundete Lufthansa-Group-Return-Planungswerte für USA, Südafrika und Thailand auf Basis der veröffentlichten Dezember-Stichproben; Tokio-Referenz vom 05.10.2026. Übrige Gebühren bleiben ältere Schätzwerte. Keine Livepreise.",
     currency: "EUR",
     rates: buildRates()
   };
