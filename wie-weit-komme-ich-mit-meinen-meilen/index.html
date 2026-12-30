@@ -10,7 +10,7 @@ extra_js:
   - "/assets/data/rechner-award-calibration-mm-20260826.js?v=20260826-mm-calibration-1"
   - "/assets/js/economy-chart.js?v=20261230"
   - "/assets/js/family-planner-engine.js?v=20261230-book"
-  - "/assets/js/reach.js?v=20261230"
+  - "/assets/js/reach.js?v=20261230-scale"
 ---
 <section id="reach">
   <header><a href="/tools/">← Alle Rechner</a><h1>Wie weit reichen <em>meine Meilen?</em></h1>
@@ -22,8 +22,8 @@ extra_js:
         <div class="balance-line"><output id="reading" for="slider balance"></output><button type="button" id="edit">Genau eingeben</button></div>
         <input id="balance" type="number" value="190000" min="0" max="99999999" required hidden>
         <label for="slider" class="sr">Meilenstand ändern</label>
-        <input type="range" min="0" max="1000000" step="1000" value="190000" id="slider">
-        <div class="ticks"><span>0</span><span>500.000</span><span>1.000.000</span></div>
+        <input type="range" min="0" max="340000" step="1000" value="190000" id="slider">
+        <div class="ticks"><span>0</span><span id="scale-mid">170.000</span><span id="scale-max">340.000</span></div>
         <button id="plus" type="button" aria-pressed="false">+ 10.000 Meilen testen</button>
         <div id="change" role="status"></div>
       </div>
@@ -46,7 +46,7 @@ extra_js:
   <div id="quick-result"></div>
   <noscript>Bitte aktiviere JavaScript für den interaktiven Vergleich.</noscript>
   <details><summary>Wie berechne ich die Werte?</summary>
-  <p>Ich rechne ab Europa für alle Reisenden zusammen, hin und zurück. Jedes Ziel ist eine eigene Alternative. Der Startwert ist ein Beispiel. Die zusätzlichen 10.000 sind eine Simulation und werden beim Weiterplanen nicht zum Guthaben gezählt.</p>
+  <p>Ich rechne ab Europa für alle Reisenden zusammen, hin und zurück. Jedes Ziel ist eine eigene Alternative. Der Startwert ist ein Beispiel. Die Skala endet beim höchsten Meilenbedarf der Auswahl. Höhere Guthaben kannst du über „Genau eingeben“ eintragen. Die zusätzlichen 10.000 sind eine Simulation und werden beim Weiterplanen nicht zum Guthaben gezählt.</p>
   <p>Für Economy nutze ich die <a href="https://www.miles-and-more.com/content/dam/mmg/touchpoint/web/pdf/Flight_Awards_EN.pdf">Miles &amp; More Partnertabelle vom 03.03.2026</a>. Die Meilenwerte sind saisonunabhängig. Dynamische Preise können abweichen. In den anderen Klassen zeige ich den mittleren Planungswert meines Familienrechners. Für Kinder rechne ich bei Flying Blue mit 25 % weniger Meilen, sonst mit dem vollen Bedarf.</p>
   <p>Die Sammelzeit berücksichtigt die monatlichen PAYBACK Punkte für Miles &amp; More oder Membership Rewards (MR) für die anderen Programme, einschließlich Mindesttransfer und Übertragungsschritten. Ich unterstelle einen Transfer ohne Bonus. Prüfe vorab Verfügbarkeit und Transferdauer. Die Bilder illustrieren die Reiseziele.</p></details>
   <p><a href="/sammelcheck/">Sammelrate schätzen ↗</a> · <a href="/angebote/">Aktuelle Aktionen ↗</a> · <a href="/praemienflug-steuern-gebuehren/">Zuzahlungen verstehen ↗</a></p>

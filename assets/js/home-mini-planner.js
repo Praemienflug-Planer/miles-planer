@@ -11,16 +11,16 @@
   const status = document.getElementById('mini-status');
   const targetName = document.getElementById('mini-place');
   const route = document.getElementById('mini-route');
+  let balance=Number(slider.value);
   let previousProgram = fields.programm.value;
   function render() {
     syncEconomy(fields.programm, fields.klasse);
     const adults = Number(fields.erwachsene.value), children = Number(fields.kinder.value);
     const valid = Number.isInteger(adults) && Number.isInteger(children) && adults >= 1 && children >= 0 && adults + children >= 2 && adults + children <= 8;
     fields.kinder.setCustomValidity(valid ? '' : 'Bitte insgesamt 2 bis 8 Reisende wählen.');
-    if(previousProgram!==fields.programm.value) slider.value='0';
+    if(previousProgram!==fields.programm.value) balance=0;
     previousProgram=fields.programm.value;
-    const balance=Number(slider.value);
-    slider.style.setProperty('--pos',balance/10000+'%');
+
     const unit = fields.programm.value === 'Avios' ? 'Avios' : 'Meilen';
     document.getElementById('mini-total').textContent=format(balance)+' '+unit;
     status.textContent='Bitte Auswahl im Schnellcheck prüfen.';
@@ -38,6 +38,11 @@
     if (!result || result.error) { output.textContent = 'Im vollständigen Rechner prüfen'; detail.textContent = 'Für diese Auswahl ist keine Vorschau verfügbar.'; return; }
     const [best, realistic, conservative] = result.rows;
     route.textContent=(adults+children)+' Personen · '+fields.klasse.selectedOptions[0].textContent+' · Hin und zurück';
+    slider.max=realistic.needed;
+    slider.step=realistic.needed%1000 || balance%1000 ? 1 : 1000;
+    slider.value=Math.min(balance,realistic.needed);
+    slider.style.setProperty('--pos',100*Number(slider.value)/realistic.needed+'%');
+    document.getElementById('mini-max').textContent=format(realistic.needed);
     slider.setAttribute("aria-valuetext",format(balance)+" "+unit);
     document.querySelector(".home-range").style.setProperty("--flown",Math.min(100,balance/realistic.needed*100)+"%");
     const delta=realistic.needed-balance;
@@ -48,12 +53,12 @@
       : 'Planungsspanne: ' + format(best.needed) + '–' + format(conservative.needed) + ' ' + unit + '.') +
       (result.childDiscount ? ' Kinderermäßigung als Annahme berücksichtigt.' : '');
   }
-  slider.addEventListener('input',render);
+  slider.addEventListener('input',()=>{balance=Number(slider.value);render();});
   more.addEventListener('click',e=>{
     if(!form.reportValidity()){e.preventDefault();return;}
     try {
       const key='range-'+crypto.randomUUID();
-      sessionStorage.setItem(key,JSON.stringify({balance:slider.value,adults:fields.erwachsene.value,kids:fields.kinder.value,programm:fields.programm.value,klasse:fields.klasse.value}));
+      sessionStorage.setItem(key,JSON.stringify({balance:String(balance),adults:fields.erwachsene.value,kids:fields.kinder.value,programm:fields.programm.value,klasse:fields.klasse.value}));
       more.hash=key;
     } catch { more.hash=''; }
   });

@@ -28,9 +28,7 @@
     $('balance-title').textContent = (extra?'Teststand':'Guthaben')+' in '+unit;
     $('plus').textContent = extra?'− 10.000 zurücksetzen':'+ 10.000 '+unit+' testen';
     $('plus').setAttribute('aria-pressed',String(extra));
-    $('slider').value = balance;
-    $('slider').setAttribute('aria-valuetext',fmt(num('slider'))+' '+unit);
-    $('slider').style.setProperty('--pos',num('slider')/10000+'%');
+
     const economy = klasse==='Economy';
     $('note').textContent = 'Beispielwerte zum Anpassen · Hin und zurück · Planungswerte ohne Live-Verfügbarkeit. '+(economy?'Economy nur für Miles & More. Partnerwerte ohne Saisonaufschlag. Zuzahlungen bitte im Familienrechner ergänzen.':'Zuzahlungen sind Schätzungen für alle Reisenden.');
     const box = $('quick-result');
@@ -49,6 +47,15 @@
       list.push({...row,ziel:rate.ziel,fresh:!row.gap && row.needed>balance});
     }
     list.sort((a,b)=>a.needed-b.needed);
+    const limit = list.at(-1)?.needed || 1;
+    const slider = $('slider');
+    slider.max = limit;
+    slider.step = limit % 1000 || total % 1000 ? 1 : 1000;
+    slider.value = Math.min(total,limit);
+    slider.style.setProperty('--pos',100*Number(slider.value)/limit+'%');
+    slider.setAttribute('aria-valuetext',fmt(total)+' '+unit);
+    $('scale-mid').textContent=fmt(Math.round(limit/2));
+    $('scale-max').textContent=fmt(limit);
     const covered=list.filter(r=>!r.gap), next=list.find(r=>r.gap);
     const unlocked=list.filter(r=>r.needed>balance && r.needed<=balance+10000);
     focus=(list.find(r=>r.fresh) || next || covered.at(-1))?.ziel;

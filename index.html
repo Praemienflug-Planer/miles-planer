@@ -15,7 +15,7 @@ extra_js:
   - "/assets/data/rechner-award-calibration-mm-20260826.js?v=20260826-mm-calibration-1"
   - "/assets/js/economy-chart.js?v=20261230"
   - "/assets/js/family-planner-engine.js?v=20261230-book"
-  - "/assets/js/home-mini-planner.js?v=20261230-eco"
+  - "/assets/js/home-mini-planner.js?v=20261230-scale"
 extra_css:
   - "/assets/css/reach.css?v=20261230"
   - "/assets/css/home-wallet.css?v=20261230-original"
@@ -60,7 +60,8 @@ schema_json: |
       <div class="ticket-controls">
         <label for="mini-range">Wie weit reicht mein Guthaben?</label>
         <output for="mini-range" id="mini-total"></output>
-        <input id="mini-range" type="range" min="0" max="1000000" step="1000" value="190000">
+        <input id="mini-range" type="range" min="0" max="440000" step="1000" value="190000">
+        <div style="display:flex;justify-content:space-between;width:100%;font-size:.8rem;color:#c1d9d4;margin-bottom:8px"><span>0</span><span id="mini-max">440.000</span></div>
         <div class="hint" id="mini-status"></div>
         <a class="open-range" id="open-range" href="/wie-weit-komme-ich-mit-meinen-meilen/">Alle sieben Ziele vergleichen</a>
       </div>
