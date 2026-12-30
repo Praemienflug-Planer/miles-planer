@@ -11,6 +11,7 @@
   const state = { cashEdited:false, taxesEdited:false, program:null };
   const balances = new Map();
   function syncProgram() {
+    syncEconomy($('program'), $('cabin'));
     const next = $('program').value, prev = state.program;
     if (prev === next) return;
     if (prev !== null) {
@@ -36,6 +37,14 @@
   function seasonFactor(rate) { return Number(rate[$('season').value === 'Ferien' ? 'faktorFerien' : $('season').value === 'Hauptreisezeit' ? 'faktorHauptsaison' : 'faktorNebensaison']); }
   function setSuggestedPrice() {
     const rate = rateFor(); if (!rate) return;
+    if (rate.klasse === 'Economy') {
+      $('mmAirlineGroup').hidden = true;
+      $('cashPp').value = $('taxesPp').value = '';
+      $('cashHint').textContent = 'Optionaler Kaufpreis für Hin- und Rückflug';
+      $('taxesHint').textContent = 'Bitte aus der konkreten Buchung übernehmen';
+      $('feesContext').textContent = 'Economy ab Europa · Miles & More Partnertabelle vom 03.03.2026. Dynamische Tarife können abweichen. Für den Preisvergleich brauche ich beide Eurobeträge.';
+      return;
+    }
     const factor = seasonFactor(rate);
     const isMM = $('program').value === 'Miles & More';
     const partner = isMM && $('mmAirline').value === 'partner';
@@ -110,7 +119,8 @@
     $('transferHint').textContent = `${source} → ${input.program} · ${ratio}. Ein Bonus gilt nur für einen zukünftigen Transfer.`;
     $('resultTitle').textContent = `${$('destination').selectedOptions[0]?.textContent || ''} für ${Number(input.adults) + Number(input.children) || '—'}`;
     $('resultSubtitle').textContent = `${input.program} · ${$('cabin').value} · ${months[input.month - 1] || '—'} ${input.year || ''} · ${input.season}`;
-    const result = FamilyPlanner.calculate(input, rate);
+    const partial = rate?.klasse === 'Economy' && (!input.cashPp || !input.taxesPp || Number(input.cashPp) === 0);
+    const result = FamilyPlanner.calculate(partial ? {...input, cashPp:input.cashPp || 0, taxesPp:input.taxesPp || 0} : input, rate);
     $('bookingMonth').max = $('travelMonth').value;
     $('shareStatus').textContent = '';
     $('printPlan').disabled = $('sharePlan').disabled = Boolean(result.error);
@@ -123,8 +133,8 @@
     const when = input.bookingMonth ? 'Buchung' : 'Reise';
     const unit = input.program === 'Avios' ? 'Avios' : 'Meilen';
     const leadText = when + ' im ' + monthAfter(result.lead);
-    state.summary = [$('resultTitle').textContent, $('resultSubtitle').textContent, 'Hin und zurück · ' + fmt(realistic.needed) + ' ' + unit, leadText + ' · dann fehlen ' + fmt(realistic.projectedGap) + ' ' + unit, 'Zuzahlung ' + euro(realistic.taxes) + ' · Kaufpreis ' + euro(realistic.cash), 'Planungswerte ohne Verfügbarkeitsprüfung · praemienflug-planer.de'].join('\n');
-    const card = s => `<article class="scenario-card${s.key === 'real' ? ' selected' : ''}"><div class="scenario-top"><div><strong>${s.title}</strong><small>${s.detail}</small></div><span class="light ${s.light}">${s.light === 'green' ? '● Grün' : s.light === 'amber' ? '● Gelb' : '● Rot'}</span></div><div class="scenario-stats"><div><span>Bedarf gesamt</span><b>${fmt(s.needed)}</b></div><div><span>Heute fehlen</span><b>${fmt(s.gap)}</b></div><div><span>Dealwert</span><b>${s.valueCt === null ? '—' : s.valueCt <= 0 ? 'kein Wert' : `${decimal(s.valueCt)} ct`}</b></div></div><p>${s.status}. ${s.projectedGap ? `Bis zur ${when} fehlen etwa ${fmt(s.projectedGap)} ${unit}.` : `Ziel rechnerisch im ${monthAfter(s.months)}.`}</p></article>`;
+    state.summary = [$('resultTitle').textContent, $('resultSubtitle').textContent, 'Hin und zurück · ' + fmt(realistic.needed) + ' ' + unit, leadText + ' · dann fehlen ' + fmt(realistic.projectedGap) + ' ' + unit, partial ? 'Kaufpreis oder Zuzahlung noch offen' : 'Zuzahlung ' + euro(realistic.taxes) + ' · Kaufpreis ' + euro(realistic.cash), 'Planungswerte ohne Verfügbarkeitsprüfung · praemienflug-planer.de'].join('\n');
+    const card = s => `<article class="scenario-card${s.key === 'real' ? ' selected' : ''}"><div class="scenario-top"><div><strong>${s.title}</strong><small>${s.detail}</small></div><span class="light ${s.light}">${s.light === 'green' ? '● Grün' : s.light === 'amber' ? '● Gelb' : '● Rot'}</span></div><div class="scenario-stats"><div><span>Bedarf gesamt</span><b>${fmt(s.needed)}</b></div><div><span>Heute fehlen</span><b>${fmt(s.gap)}</b></div><div><span>Dealwert</span><b>${partial || s.valueCt === null ? '—' : s.valueCt <= 0 ? 'kein Wert' : `${decimal(s.valueCt)} ct`}</b></div></div><p>${s.status}. ${s.projectedGap ? `Bis zur ${when} fehlen etwa ${fmt(s.projectedGap)} ${unit}.` : `Ziel rechnerisch im ${monthAfter(s.months)}.`}</p></article>`;
     const scenarios = result.actualQuote
       ? `<div class="scenario-heading"><h3>Dein konkretes Award-Angebot</h3></div>${card({ ...realistic, title:'Manueller Meilenpreis', detail:'Hin- und Rückflug zusammen, je Person' })}<p class="chart-note">Du hast einen echten Meilenpreis eingegeben. Der Rechner übernimmt ihn statt der Planungsmatrix. Dies bestätigt weder Buchbarkeit noch die Verfügbarkeit für mehrere Personen.</p>`
       : fixedChart
@@ -139,8 +149,8 @@
       <div class="metric-line"><div class="metric"><span>Heute nach Transfer*</span><strong>${fmt(result.available)}</strong></div><div class="metric"><span>Bis zur ${when}*</span><strong>${fmt(result.projected)}</strong></div><div class="metric"><span>Dann fehlen</span><strong>${fmt(realistic.projectedGap)}</strong></div></div>
       <p class="plan-line">Heute fehlen ${fmt(realistic.gap)} ${unit}. Bis zur ${when} kommen rechnerisch ${fmt(result.projected - result.available)} hinzu. ${input.bookingMonth ? '' : 'Plane die Buchung separat ein, denn du brauchst die Meilen bereits vor dem Abflug.'}</p>
       ${scenarios}
-      <div class="deal-box"><h3>Der Cashvergleich</h3><div class="deal-grid"><div><span>Cashpreis gesamt</span><strong>${euro(realistic.cash)}</strong></div><div><span>Award-Zuzahlung gesamt</span><strong>${euro(realistic.taxes)}</strong></div><div><span>${realistic.net < 0 ? 'Kaufticket günstiger um' : 'Geldersparnis vor Meileneinsatz'}</span><strong>${euro(Math.abs(realistic.net))}</strong></div><div><span>Rechnerisch pro Meile</span><strong>${realistic.valueCt === null ? '—' : realistic.valueCt <= 0 ? 'kein positiver Wert' : `${decimal(realistic.valueCt)} ct`}</strong></div></div><p class="fee-alert">${feeWarning}${manualFeesWarning}${lowMilesWarning}</p><p>Dealwert = (Cashpreis − gesamte Award-Zuzahlungen) ÷ eingesetzte Meilen × 100. Diese Differenz ist keine Nettoersparnis gegenüber einem Nullwert für Meilen: Die eingesetzten Meilen haben selbst einen Wert. Vergleiche dieselbe Strecke, Klasse, Gepäck und Tarifbedingungen.</p></div>
-      <div class="result-foot"><strong>Meine Einordnung:</strong> ${transferNote}${source} → ${input.program}: ${ratio}, Mindesttransfer ${fmt(result.min)} Punkte. ${childNote}<p>* Bereits vorhandene ${input.program} Meilen plus nur transferierbare ${source} Punkte; monatliche Punkte werden bis zur ${when} hochgerechnet. Die Ampel berücksichtigt den Zeitpuffer bis zur ${when}. Freie Plätze und die Dauer des Transfers musst du separat prüfen. Bei Flying Blue können Light, Standard und Flex verschiedene Leistungen enthalten. Datenbasis für Award-Meilen: Planungsmatrix 10.05.2026, teils kalibriert 26.08.2026. Gebührenbasis: geprüft am 26.12.2026; USA mit eigenen Dezember-Teilpreisen und Schätzung für New York Business, Südafrika und Thailand mit gerundeten Dezember-Planungswerten, Tokio mit historischer Oktober-Referenz, übrige Ziele mit älteren Schätzwerten. Weitere Erhöhungen oder abweichende Routings können höhere Gebühren ergeben. Kein Liveangebot. Die automatische Gebührenvorgabe ist in allen drei Szenarien gleich; du kannst sie manuell überschreiben.</p></div>`;
+      ${partial ? '<div class="deal-box"><h3>Was kostet der Flug?</h3><p>Für den Vergleich trage bitte Kaufpreis und Zuzahlung pro Person ein.</p></div>' : `<div class="deal-box"><h3>Der Cashvergleich</h3><div class="deal-grid"><div><span>Cashpreis gesamt</span><strong>${euro(realistic.cash)}</strong></div><div><span>Award-Zuzahlung gesamt</span><strong>${euro(realistic.taxes)}</strong></div><div><span>${realistic.net < 0 ? 'Kaufticket günstiger um' : 'Geldersparnis vor Meileneinsatz'}</span><strong>${euro(Math.abs(realistic.net))}</strong></div><div><span>Rechnerisch pro Meile</span><strong>${realistic.valueCt === null ? '—' : realistic.valueCt <= 0 ? 'kein positiver Wert' : `${decimal(realistic.valueCt)} ct`}</strong></div></div><p class="fee-alert">${feeWarning}${manualFeesWarning}${lowMilesWarning}</p><p>Dealwert = (Cashpreis − gesamte Award-Zuzahlungen) ÷ eingesetzte Meilen × 100. Diese Differenz ist keine Nettoersparnis gegenüber einem Nullwert für Meilen: Die eingesetzten Meilen haben selbst einen Wert. Vergleiche dieselbe Strecke, Klasse, Gepäck und Tarifbedingungen.</p></div>`}
+      <div class="result-foot"><strong>Meine Einordnung:</strong> ${transferNote}${source} → ${input.program}: ${ratio}, Mindesttransfer ${fmt(result.min)} Punkte. ${childNote}<p>* Bereits vorhandene ${input.program} Meilen plus nur transferierbare ${source} Punkte; monatliche Punkte werden bis zur ${when} hochgerechnet. Die Ampel berücksichtigt den Zeitpuffer bis zur ${when}. Freie Plätze und die Dauer des Transfers musst du separat prüfen. Bei Flying Blue können Light, Standard und Flex verschiedene Leistungen enthalten. Economy ab Europa nach Miles &amp; More Partnertabelle vom 03.03.2026, ohne Gebührenvorgabe. Übrige Klassen: Planungsmatrix 10.05.2026, teils kalibriert 26.08.2026. Gebührenbasis: geprüft am 26.12.2026; USA mit eigenen Dezember-Teilpreisen und Schätzung für New York Business, Südafrika und Thailand mit gerundeten Dezember-Planungswerten, Tokio mit historischer Oktober-Referenz, übrige Ziele mit älteren Schätzwerten. Weitere Erhöhungen oder abweichende Routings können höhere Gebühren ergeben. Kein Liveangebot. Die automatische Gebührenvorgabe ist in allen drei Szenarien gleich; du kannst sie manuell überschreiben.</p></div>`;
     renderProgramCards();
   }
   function init() {
@@ -188,4 +198,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
 

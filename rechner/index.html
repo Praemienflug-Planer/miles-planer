@@ -11,8 +11,9 @@ extra_js:
   - "/assets/data/rechner-award-rates.js?v=20261226-bangkok"
   - "/assets/data/rechner-award-calibration-mm-20260826.js?v=20260826-mm-calibration-1"
   - "/assets/data/rechner-programs.js?v=20261026-transfer"
+  - "/assets/js/economy-chart.js?v=20261230"
   - "/assets/js/family-planner-engine.js?v=20261230-book"
-  - "/assets/js/family-planner-app.js?v=20261230-book"
+  - "/assets/js/family-planner-app.js?v=20261230-eco"
 schema_json: |
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Familien-Prämienflug-Rechner","url":"https://praemienflug-planer.de/rechner/","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"de-DE"}
 ---
@@ -30,7 +31,7 @@ schema_json: |
           <form id="plannerForm" novalidate><p class="context-hint" id="contextHint" hidden></p>
             <div class="field-grid two">
               <label>Reiseziel<select id="destination" name="destination"><option value="Thailand">Thailand</option><option value="Japan">Japan</option><option value="Malediven">Malediven</option><option value="Südafrika">Südafrika</option><option value="USA East">USA Ostküste</option><option value="USA West">USA Westküste</option><option value="Dubai">Dubai</option></select></label>
-              <label>Reiseklasse<select id="cabin" name="cabin"><option value="Premium Economy">Premium Economy</option><option value="Business">Business Class</option></select></label>
+              <label>Reiseklasse<select id="cabin" name="cabin"><option value="Premium Economy">Premium Economy</option><option value="Business">Business Class</option><option value="Economy">Economy</option></select></label>
             </div>
             <div class="field-grid thirds">
               <label>Erwachsene<input id="adults" type="number" inputmode="numeric" min="1" max="8" step="1" value="2"></label>
@@ -74,4 +75,5 @@ schema_json: |
 
     <section class="guide-section" id="ratgeber" aria-labelledby="guide-title"><div class="shell"><div class="section-intro"><p class="eyebrow">MEINE RATGEBER</p><h2 id="guide-title">So wird aus der Zahl eine Entscheidung.</h2><p>Ich nutze die Ampel als Vorbereitung für die Suche. Die eigentliche Entscheidung fällt erst mit freien Plätzen, echten Zuzahlungen und einem vergleichbaren Cashpreis.</p></div><div class="guide-grid"><article class="guide-card"><span>01 / FAMILIENPLANUNG</span><h3>Vier Prämienplätze finden</h3><p>Ich suche zuerst nach genügend Sitzen für alle. Eine günstige Einlösung für nur eine Person hilft einer Familie wenig. Flexible Tage und Abflughäfen erhöhen die Chancen.</p><a href="/vier-praemienflug-plaetze-finden/">Zum ausführlichen Ratgeber <span aria-hidden="true">↗</span></a></article><article class="guide-card"><span>02 / PUNKTESTRATEGIE</span><h3>Transfer erst nach der Suche</h3><p>Ich lasse flexible Punkte möglichst lange beim Ausgangsprogramm. Ein angenommener Bonus bringt mir nichts, wenn zum passenden Zeitpunkt keine buchbaren Plätze frei sind.</p><a href="/meilen-sammeln/payback-transferbonus/">Transferbonus verstehen <span aria-hidden="true">↗</span></a></article><article class="guide-card"><span>03 / PREISVERGLEICH</span><h3>Dealwert richtig lesen</h3><p>Ich ziehe die gesamte Award-Zuzahlung vom vergleichbaren Cashpreis ab und teile den Rest durch alle eingesetzten Meilen. Seit den Lufthansa-Erhöhungen 2026 ist die Geldkomponente besonders wichtig. Ein hoher Centwert ersetzt keine passende Flugzeit oder faire Bedingungen.</p><a href="/praemienflug-steuern-gebuehren/">Zuzahlungen einordnen <span aria-hidden="true">↗</span></a></article></div><div class="guide-foot"><p>Mehr Hintergrund in der gewohnten Ich-Perspektive: <a href="/praemienfluege-familie/">Prämienflüge mit Familie</a> · <a href="/business-class-mit-kindern/">Business Class mit Kindern</a></p><p>Die ausführlichen Ratgeber findest du hier auf der Website.</p></div></div></section>
 </div>
+
 

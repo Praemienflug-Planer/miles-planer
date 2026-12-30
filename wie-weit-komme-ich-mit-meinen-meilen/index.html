@@ -2,22 +2,52 @@
 layout: page
 title: "Wie weit komme ich mit meinen Meilen? | Prämienflug-Planer"
 canonical: "https://praemienflug-planer.de/wie-weit-komme-ich-mit-meinen-meilen/"
-description: "Vergleiche sieben Fernziele für 2 bis 8 Reisende. Ich rechne mit Hin- und Rückflug, dem mittleren Meilenbedarf und geschätzten Zuzahlungen für alle."
+description: "Vergleiche sieben Fernziele für 2 bis 8 Reisende. Schiebe den Regler und sieh, wie weit deine Meilen für Hin- und Rückflug reichen."
 extra_css:
-  - "/assets/css/quick-tools.css?v=20261230"
+  - "/assets/css/reach.css?v=20261230"
 extra_js:
   - "/assets/data/rechner-award-rates.js?v=20261226-bangkok"
   - "/assets/data/rechner-award-calibration-mm-20260826.js?v=20260826-mm-calibration-1"
+  - "/assets/js/economy-chart.js?v=20261230"
   - "/assets/js/family-planner-engine.js?v=20261230-book"
-  - "/assets/js/quick-tools.js?v=20261230"
+  - "/assets/js/reach.js?v=20261230"
 ---
-<section class="quick-page" id="quick-range">
-  <a href="/tools/">← Alle Rechner</a>
-  <h1>Wie weit komme ich mit meinen Meilen?</h1>
-  <p>Vergleiche sieben Fernziele für 2 bis 8 Reisende. Ich rechne mit Hin- und Rückflug, dem mittleren Meilenbedarf und geschätzten Zuzahlungen für alle.</p>
-  <form id="quick-form"><label>Programm<select name="programm"><option value="Miles &amp; More" selected>Miles &amp; More</option><option value="Avios">Avios</option><option value="Flying Blue">Flying Blue</option><option value="KrisFlyer">KrisFlyer</option></select></label><label>Vorhandene Meilen oder Avios<input type="number" id="balance" value="200000" min="0" max="1000000000" step="1" required></label>
-<label>Erwachsene<input type="number" id="adults" value="2" min="1" max="8" step="1" required></label>
-<label>Kinder (2–11 Jahre)<input type="number" id="kids" value="2" min="0" max="7" step="1" required></label>
-<label>Reiseklasse<select name="klasse"><option value="Premium Economy" selected>Premium Economy</option><option value="Business">Business Class</option></select></label><label>Reisezeit<select id="season"><option>Ferien</option><option>Nebensaison</option><option>Hauptreisezeit</option></select></label></form><div id="quick-result" aria-live="polite"></div><noscript>Bitte aktiviere JavaScript für die Berechnung.</noscript><p>Die Vorauswahl ist ein Beispiel. Die Balken zeigen, wie viel des Meilenbedarfs gedeckt ist. Freie Plätze und Livepreise prüfe ich hier nicht. Bei Flying Blue rechne ich für Kinder mit 25 % weniger Meilen, sonst mit dem vollen Bedarf. Bei Miles &amp; More können die Zuzahlungen der Partnerairlines deutlich abweichen.</p><a href="/praemienflug-steuern-gebuehren/">Grundlagen der Kostenschätzung ↗</a>
-  <p><a href="/rechner/">Familienreise planen ↗</a> · <a href="/angebote/">Aktuelle Aktionen ↗</a></p>
+<section id="reach">
+  <header><a href="/tools/">← Alle Rechner</a><h1>Wie weit reichen <em>meine Meilen?</em></h1>
+  <p>Zieh den Regler und entdecke, welche Ziele für deine Familie in Reichweite sind.</p></header>
+  <form id="flight-form">
+    <div class="ticket">
+      <div class="ticket-controls">
+        <label for="balance" id="balance-title">Dein Meilenstand</label>
+        <div class="balance-line"><output id="reading" for="slider balance"></output><button type="button" id="edit">Genau eingeben</button></div>
+        <input id="balance" type="number" value="190000" min="0" max="99999999" required hidden>
+        <label for="slider" class="sr">Meilenstand ändern</label>
+        <input type="range" min="0" max="1000000" step="1000" value="190000" id="slider">
+        <div class="ticks"><span>0</span><span>500.000</span><span>1.000.000</span></div>
+        <button id="plus" type="button" aria-pressed="false">+ 10.000 Meilen testen</button>
+        <div id="change" role="status"></div>
+      </div>
+      <div id="view"><div id="scene"></div><div class="shade"></div><div class="mile-path" aria-hidden="true"><svg viewBox="0 0 30 30" width="26" height="26"><path fill="currentColor" d="M1 12l3 1 4-1L5 2l3 0 9 10h7q5 1 5 3t-5 3h-7L8 28H5l3-10-4-1-3 1-1-1 2-2-2-2z"/></svg></div>
+        <div class="scene-text"><div id="flag"></div><strong id="place"></strong><div id="caption"></div></div>
+        <div class="switches"><button type="button" id="prev" aria-label="Vorheriges Ziel">←</button><button type="button" id="next" aria-label="Nächstes Ziel">→</button></div>
+      </div>
+    </div>
+    <div class="choices">
+      <label>Programm<select id="programm"><option>Miles &amp; More</option><option>Avios</option><option>Flying Blue</option><option>KrisFlyer</option></select></label>
+      <label>Reiseklasse<select id="klasse"><option value="Economy">Economy</option><option>Premium Economy</option><option value="Business">Business Class</option></select></label>
+      <label>Erwachsene<input id="adults" type="number" value="2" min="1" max="8" required></label>
+      <label>Kinder (2–11)<input id="kids" type="number" value="2" min="0" max="7" required></label>
+      <label>Reisezeit<select id="season"><option>Ferien</option><option>Nebensaison</option><option>Hauptreisezeit</option></select></label>
+      <label><span id="monthly-title">PAYBACK / Monat</span><input id="monthly" type="number" min="0" max="1000000" value="5000" required></label>
+    </div>
+  </form>
+  <p id="note"></p>
+  <h2 id="count"></h2>
+  <div id="quick-result"></div>
+  <noscript>Bitte aktiviere JavaScript für den interaktiven Vergleich.</noscript>
+  <details><summary>Wie berechne ich die Werte?</summary>
+  <p>Ich rechne ab Europa für alle Reisenden zusammen, hin und zurück. Jedes Ziel ist eine eigene Alternative. Der Startwert ist ein Beispiel. Die zusätzlichen 10.000 sind eine Simulation und werden beim Weiterplanen nicht zum Guthaben gezählt.</p>
+  <p>Für Economy nutze ich die <a href="https://www.miles-and-more.com/content/dam/mmg/touchpoint/web/pdf/Flight_Awards_EN.pdf">Miles &amp; More Partnertabelle vom 03.03.2026</a>. Die Meilenwerte sind saisonunabhängig. Dynamische Preise können abweichen. In den anderen Klassen zeige ich den mittleren Planungswert meines Familienrechners. Für Kinder rechne ich bei Flying Blue mit 25 % weniger Meilen, sonst mit dem vollen Bedarf.</p>
+  <p>Die Sammelzeit berücksichtigt die monatlichen PAYBACK Punkte für Miles &amp; More oder Membership Rewards (MR) für die anderen Programme, einschließlich Mindesttransfer und Übertragungsschritten. Ich unterstelle einen Transfer ohne Bonus. Prüfe vorab Verfügbarkeit und Transferdauer. Die Bilder illustrieren die Reiseziele.</p></details>
+  <p><a href="/sammelcheck/">Sammelrate schätzen ↗</a> · <a href="/angebote/">Aktuelle Aktionen ↗</a> · <a href="/praemienflug-steuern-gebuehren/">Zuzahlungen verstehen ↗</a></p>
 </section>
