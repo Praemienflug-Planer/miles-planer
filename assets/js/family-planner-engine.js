@@ -49,8 +49,11 @@
     const manualMilesRaw = String(input.actualMilesPp ?? '').trim();
     const actualMilesPp = manualMilesRaw === '' ? null : Number(manualMilesRaw);
     if (actualMilesPp !== null && (!Number.isSafeInteger(actualMilesPp) || actualMilesPp < 1)) return { error: 'Bitte für ein konkretes Award-Angebot eine positive ganze Meilenzahl je Person für Hin und Rück eintragen.' };
-    const lead = monthsBetween(now, input.year, input.month);
-    if (!Number.isFinite(lead) || lead < 0) return { error: 'Bitte einen Reisemonat ab dem aktuellen Monat wählen.' };
+    const travelLead = monthsBetween(now, input.year, input.month);
+    if (!Number.isFinite(travelLead) || travelLead < 0) return { error: 'Bitte einen Reisemonat ab dem aktuellen Monat wählen.' };
+    const lead = input.bookingMonth ? monthsBetween(now, ...input.bookingMonth.split('-')) : travelLead;
+    if (!Number.isInteger(lead) || lead < 0 || lead > travelLead) return { error: 'Wähle die Buchung zwischen diesem Monat und dem Reisemonat.' };
+    const deadline = input.bookingMonth ? 'Buchung' : 'Reise';
     const persons = adults + children;
     const factor = input.season === 'Ferien' ? Number(rate.faktorFerien) : input.season === 'Hauptreisezeit' ? Number(rate.faktorHauptsaison) : Number(rate.faktorNebensaison);
     const childShare = input.program === 'Flying Blue' ? adults + 0.75 * children : persons;
@@ -68,10 +71,11 @@
       const projectedGap = Math.max(0, needed - projected);
       const valueCt = cashPp > 0 ? net / needed * 100 : null;
       const feeSharePct = cash > 0 ? taxes / cash * 100 : null;
-      let light = 'red', status = 'Punkte reichen bis zur Reise voraussichtlich nicht';
+      let light = 'red', status = 'Punkte reichen voraussichtlich nicht bis zur ' + deadline;
       if (projectedGap === 0 && months <= lead) {
         light = lead - months >= 3 ? 'green' : 'amber';
-        status = light === 'green' ? 'Punkte rechnerisch mit Zeitpuffer erreichbar' : 'Punkte rechnerisch erst knapp vor der Reise erreichbar';
+        if (gap === 0) { light = 'green'; status = 'Punkte reichen rechnerisch schon heute'; }
+        else status = light === 'green' ? 'Punkte rechnerisch mit Zeitpuffer erreichbar' : 'Kaum Zeitpuffer bis zur ' + deadline;
       }
       return { ...s, needed, gap, projectedGap, months, taxes, cash, net, valueCt, feeSharePct, light, status, pp: actualMilesPp ?? Math.ceil(needed / childShare) };
     });
@@ -79,3 +83,4 @@
   }
   return { calculate, converted, monthsBetween, monthReached, SCENARIOS };
 });
+

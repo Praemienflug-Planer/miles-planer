@@ -28,6 +28,13 @@
   }
   form.addEventListener('change', render);
   form.addEventListener('input', render);
-  form.addEventListener('submit', event => { render(); if (!form.checkValidity()) { event.preventDefault(); form.reportValidity(); } });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    render();
+    if (!form.reportValidity()) return;
+    const target = new URL(form.action);
+    target.search = new URLSearchParams(new FormData(form));
+    window.location.assign(target.href); });
   render();
 })();
+

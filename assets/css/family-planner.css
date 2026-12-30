@@ -24,3 +24,14 @@
 .family-planner #mmAirlineGroup[hidden]{display:none}
 .family-planner .fee-context{font-size:12px;line-height:1.6;color:#405d64;background:#edf4f1;border-left:3px solid #168074;border-radius:6px;padding:10px 12px;margin:6px 0 15px}
 .family-planner .fee-alert{color:#fce6bb;font-weight:650;border-left:3px solid #d6b575;padding:9px 0 9px 12px;margin-top:15px!important}
+
+.family-planner .plan-line,.family-planner .plan-actions{font-size:.93rem;line-height:1.55;margin-top:1rem}
+.family-planner .plan-actions button{background:#ddf1eb;color:#102b38;padding:12px 16px;border:0;border-radius:12px;cursor:pointer;margin:0 6px 8px 0;font:inherit;font-weight:650}
+.family-planner .plan-actions a{color:white;text-decoration:underline}
+#shareStatus{white-space:pre-line}
+@media print{
+ body>*:not(main),main>*:not(.family-planner),.family-planner :is(.hero-top,.mobile-status,.input-panel,.under-calculator,.info-section,.guide-section,.plan-actions,.result-foot){display:none!important}
+ .family-planner .calculator,.family-planner #ergebnis{display:block!important;position:static;width:100%;max-width:none;padding:0;overflow:visible}
+ .family-planner,.family-planner *{box-shadow:none!important;color:#111!important;background:white!important;font-size:10pt!important;line-height:1.3!important}
+ .family-planner .scenario-card,.family-planner .deal-box{break-inside:avoid}
+}

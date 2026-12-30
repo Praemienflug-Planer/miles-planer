@@ -6,13 +6,13 @@ canonical: "https://praemienflug-planer.de/rechner/"
 og_title: "Familien-Prämienflug mit Meilen planen | Prämienflug-Planer"
 og_image: "/assets/og/og-home.jpg"
 extra_css:
-  - "/assets/css/family-planner.css?v=20261026-fees"
+  - "/assets/css/family-planner.css?v=20261230-book"
 extra_js:
   - "/assets/data/rechner-award-rates.js?v=20261226-bangkok"
   - "/assets/data/rechner-award-calibration-mm-20260826.js?v=20260826-mm-calibration-1"
   - "/assets/data/rechner-programs.js?v=20261026-transfer"
-  - "/assets/js/family-planner-engine.js?v=20261205-validation"
-  - "/assets/js/family-planner-app.js?v=20261226-own-usa"
+  - "/assets/js/family-planner-engine.js?v=20261230-book"
+  - "/assets/js/family-planner-app.js?v=20261230-book"
 schema_json: |
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Familien-Prämienflug-Rechner","url":"https://praemienflug-planer.de/rechner/","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"de-DE"}
 ---
@@ -38,6 +38,7 @@ schema_json: |
               <label>Reisezeit<select id="season"><option value="Ferien">Ferien</option><option value="Hauptreisezeit">Hauptreisezeit</option><option value="Nebensaison">Nebensaison</option></select></label>
             </div>
             <div class="field-grid two">
+              <label>Geplante Buchung<input id="bookingMonth" type="month"><small>Leer lassen für eine Rechnung bis zur Reise. Die Meilen brauchst du schon beim Buchen.</small></label>
               <label>Reisemonat<input id="travelMonth" type="month" min="2026-09" value="2028-07"></label>
               <label>Meilenprogramm<select id="program"><option>Miles &amp; More</option><option>Avios</option><option>Flying Blue</option><option>KrisFlyer</option></select></label>
             </div>
@@ -45,7 +46,7 @@ schema_json: |
             <div class="field-grid two">
               <label><span id="nativeLabel">Miles &amp; More Meilen heute</span><input id="nativePoints" type="number" inputmode="numeric" min="0" step="1" value="20000"><small>Schon im ausgewählten Meilenprogramm</small></label>
               <label><span id="sourceLabel">PAYBACK Punkte übertragbar</span><input id="sourcePoints" type="number" inputmode="numeric" min="0" step="1" value="40000"><small>Zusätzlich zum Bestand im Programm</small></label>
-              <label><span id="monthlyLabel">PAYBACK Punkte pro Monat</span><input id="monthlyPoints" type="number" inputmode="numeric" min="0" step="1" value="5000"><small>Planbare neue Punkte, nicht Meilen</small></label>
+              <label><span id="monthlyLabel">PAYBACK Punkte pro Monat</span><input id="monthlyPoints" type="number" inputmode="numeric" min="0" step="1" value="5000"><small><a href="/sammelcheck/">Sammelrate schätzen ↗</a></small></label>
               <label>Angenommener Transferbonus<input id="bonus" type="number" inputmode="numeric" min="0" max="100" step="1" value="0"><small>In %, nur auf übertragbare Punkte; 0 = keiner</small></label>
             </div>
             <div class="subhead"><span class="panel-kicker">03 / VERGLEICH MIT CASH</span><h2>Was kostet der Flug?</h2><p>Vergleiche echte Hin- und Rückflugpreise mit allen Award-Zuzahlungen. Bei Änderung von Ziel, Klasse, Programm oder Reisezeit werden die Preisvorschläge neu geladen. Die Vorschläge sind keine Livepreise; für die Lufthansa Group berücksichtige ich ausgewählte Dezember-Beispiele und daraus abgeleitete Schätzwerte.</p></div>
@@ -63,6 +64,7 @@ schema_json: |
         <div class="result-panel" id="ergebnis" aria-live="polite" aria-atomic="false">
           <div class="result-heading"><div><span class="panel-kicker">DEIN FAMILIENÜBERBLICK</span><h2 id="resultTitle">Thailand für vier</h2><p id="resultSubtitle">Premium Economy · Juli 2028 · Ferien</p></div><span class="plane-mark" aria-hidden="true">↗</span></div>
           <div id="resultContent"></div>
+          <div class="plan-actions"><button type="button" id="printPlan">Reiseplan drucken / als PDF speichern</button><button type="button" id="sharePlan">Kurzfassung teilen</button><p id="shareStatus" role="status"></p><a href="/angebote/">Aktuelle Sammelaktionen ↗</a> · <a href="/meilenwert/">Einlösung separat prüfen ↗</a></div>
         </div>
       </div>
       <div class="shell under-calculator"><span>✳ Keine Anmeldung erforderlich</span><span>✳ Transferbonus ist eine Annahme, keine aktive Aktion</span><span>✳ Dezember 2026: fünfte Lufthansa-Zuschlagserhöhung beachten</span><span>✳ Vor dem Transfer Plätze und Gebühren prüfen</span></div>
@@ -72,3 +74,4 @@ schema_json: |
 
     <section class="guide-section" id="ratgeber" aria-labelledby="guide-title"><div class="shell"><div class="section-intro"><p class="eyebrow">MEINE RATGEBER</p><h2 id="guide-title">So wird aus der Zahl eine Entscheidung.</h2><p>Ich nutze die Ampel als Vorbereitung für die Suche. Die eigentliche Entscheidung fällt erst mit freien Plätzen, echten Zuzahlungen und einem vergleichbaren Cashpreis.</p></div><div class="guide-grid"><article class="guide-card"><span>01 / FAMILIENPLANUNG</span><h3>Vier Prämienplätze finden</h3><p>Ich suche zuerst nach genügend Sitzen für alle. Eine günstige Einlösung für nur eine Person hilft einer Familie wenig. Flexible Tage und Abflughäfen erhöhen die Chancen.</p><a href="/vier-praemienflug-plaetze-finden/">Zum ausführlichen Ratgeber <span aria-hidden="true">↗</span></a></article><article class="guide-card"><span>02 / PUNKTESTRATEGIE</span><h3>Transfer erst nach der Suche</h3><p>Ich lasse flexible Punkte möglichst lange beim Ausgangsprogramm. Ein angenommener Bonus bringt mir nichts, wenn zum passenden Zeitpunkt keine buchbaren Plätze frei sind.</p><a href="/meilen-sammeln/payback-transferbonus/">Transferbonus verstehen <span aria-hidden="true">↗</span></a></article><article class="guide-card"><span>03 / PREISVERGLEICH</span><h3>Dealwert richtig lesen</h3><p>Ich ziehe die gesamte Award-Zuzahlung vom vergleichbaren Cashpreis ab und teile den Rest durch alle eingesetzten Meilen. Seit den Lufthansa-Erhöhungen 2026 ist die Geldkomponente besonders wichtig. Ein hoher Centwert ersetzt keine passende Flugzeit oder faire Bedingungen.</p><a href="/praemienflug-steuern-gebuehren/">Zuzahlungen einordnen <span aria-hidden="true">↗</span></a></article></div><div class="guide-foot"><p>Mehr Hintergrund in der gewohnten Ich-Perspektive: <a href="/praemienfluege-familie/">Prämienflüge mit Familie</a> · <a href="/business-class-mit-kindern/">Business Class mit Kindern</a></p><p>Die ausführlichen Ratgeber findest du hier auf der Website.</p></div></div></section>
 </div>
+

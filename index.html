@@ -11,10 +11,10 @@ twitter_description: "Prüfe kostenlos, ob deine Meilen für eine Familienreise 
 og_image: "/assets/og/og-home.jpg"
 extra_js:
   - "/assets/js/deals-status.js?v=20261205-archive"
-  - "/assets/data/rechner-award-rates.js?v=20261026-fees"
+  - "/assets/data/rechner-award-rates.js?v=20261226-bangkok"
   - "/assets/data/rechner-award-calibration-mm-20260826.js?v=20260826-mm-calibration-1"
-  - "/assets/js/family-planner-engine.js?v=20261205-validation"
-  - "/assets/js/home-mini-planner.js?v=20261205-1"
+  - "/assets/js/family-planner-engine.js?v=20261230-book"
+  - "/assets/js/home-mini-planner.js?v=20261230-check"
 extra_css:
   - "/assets/css/home.css?v=20261205-final"
 schema_json: |
@@ -30,8 +30,8 @@ schema_json: |
           <p class="home-index">01 <span aria-hidden="true">—</span> Reiseplanung mit Meilen</p>
           <h1 id="home-title">Prämienflug-Rechner<br><em>für Familien</em></h1>
           <p class="home-hero-question">Wie viele Meilen braucht ihr für euren Urlaub?</p>
-          <p class="home-hero-copy">Berechne Meilenbedarf, fehlende Punkte, Sammelzeit und den Wert deiner Einlösung für 2 bis 8 Reisende. Kostenlos, ohne Anmeldung.</p>
-          <div class="home-hero-actions"><a class="home-text-link" href="/meilen-sammeln/anfaenger/">Neu hier? So funktioniert’s <span aria-hidden="true">↗</span></a></div>
+          <p class="home-hero-copy">Ich bin Dominik, Bilanzbuchhalter und Vater von zwei Kindern. Für die Schulferien brauche ich vier Tickets. Hier rechne ich nach, ob sich Meilen für die ganze Familie lohnen – inklusive aller Zuzahlungen.</p>
+          <div class="home-hero-actions"><a class="home-text-link" href="/meilen-sammeln/anfaenger/">So habe ich angefangen <span aria-hidden="true">↗</span></a><a class="home-text-link" href="/wie-weit-komme-ich-mit-meinen-meilen/">Wohin reichen meine Meilen? ↗</a></div>
         </div>
         <form class="home-mini-planner" id="home-mini-planner" action="/rechner/" method="get" aria-label="Schnellcheck Meilenbedarf">
           <h2>Meilenbedarf im Schnellcheck</h2>
@@ -39,7 +39,7 @@ schema_json: |
             <label class="home-mini-wide">Reiseziel<select name="ziel"><option value="Thailand" selected>Thailand</option><option value="Japan">Japan</option><option value="Malediven">Malediven</option><option value="Südafrika">Südafrika</option><option value="USA East">USA Ostküste</option><option value="USA West">USA Westküste</option><option value="Dubai">Dubai</option></select></label>
             <label>Erwachsene<select name="erwachsene"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label>
             <label>Kinder (2–11 Jahre)<select name="kinder"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
-            <label>Reiseklasse<select name="klasse"><option value="Premium Economy">Premium Economy</option><option value="Business" selected>Business Class</option></select></label>
+            <label>Reiseklasse<select name="klasse"><option value="Premium Economy" selected>Premium Economy</option><option value="Business">Business Class</option></select></label>
             <label>Meilenprogramm<select name="programm"><option value="Miles &amp; More" selected>Miles &amp; More</option><option value="Avios">Avios</option><option value="Flying Blue">Flying Blue</option><option value="KrisFlyer">KrisFlyer</option></select></label>
           </div>
           <input type="hidden" name="reisezeit" value="ferien"><input type="hidden" name="quelle" value="startseite-mini">
@@ -69,7 +69,7 @@ schema_json: |
     <div class="container">
       <header class="home-section-head"><div><p class="home-index">03 — Praxis</p><h2 id="home-method-title">Echte Buchungen<br><em>und Flugsuchen</em></h2></div><p>Vier Reisende, konkrete Zahlen und dokumentierte Beispiele.</p></header>
       <div class="home-method-grid home-proof-grid">
-        <article class="home-method-item"><a class="home-method-image" href="/erfahrungsberichte/lufthansa-business-class-valencia-duesseldorf/"><img src="/images/valencia/buchung.webp" alt="Buchungsübersicht unserer Lufthansa-Reise ab Valencia" loading="lazy" decoding="async"></a><div class="home-method-body"><span class="home-method-number">Tatsächlich gebucht · Oktober 2026</span><h3>Valencia – Düsseldorf</h3><p><strong>46.364 Meilen + 330,84 €</strong> für vier Personen in der Lufthansa Business Class.</p><a class="home-text-link" href="/erfahrungsberichte/lufthansa-business-class-valencia-duesseldorf/">Erfahrungsbericht lesen ↗</a></div></article>
+        <article class="home-method-item"><a class="home-method-image" href="/erfahrungsberichte/lufthansa-business-class-valencia-duesseldorf/"><img src="/images/valencia/buchung.webp" alt="Buchungsübersicht unserer Lufthansa-Reise ab Valencia" loading="lazy" decoding="async"></a><div class="home-method-body"><span class="home-method-number">Tatsächlich gebucht · Oktober 2026</span><h3>Valencia – Düsseldorf</h3><p><strong>46.364 Meilen + 330,84 €</strong> für uns vier in der Lufthansa Business Class. Wie war der Rückflug mit zwei Kindern? Und waren mir die Plätze die Meilen wert, die jetzt für Thailand fehlen?</p><a class="home-text-link" href="/erfahrungsberichte/lufthansa-business-class-valencia-duesseldorf/">Erfahrungsbericht lesen ↗</a></div></article>
         <article class="home-method-item"><a class="home-method-image" href="/meilen-new-york/"><img src="/images/new-york-flying-blue-award-hinflug-4-personen.png" alt="Dokumentierte Flying-Blue-Suche für vier Personen nach New York" loading="lazy" decoding="async"></a><div class="home-method-body"><span class="home-method-number">Flugsuche · 29.05.2026 · keine Buchung</span><h3>Düsseldorf – New York</h3><p><strong>619.500 Meilen + 3.117,40 €</strong> für vier Personen in Business hin und zurück. Warum sich der Rückflug im Vergleich als teuer erwies.</p><a class="home-text-link" href="/meilen-new-york/">Preisvergleich ansehen ↗</a></div></article>
       </div>
       <p class="home-news-more"><a class="home-text-link" href="/reiseziele/">Alle Reisebeispiele ↗</a></p>
@@ -106,7 +106,8 @@ schema_json: |
       <p class="home-news-more"><a class="home-text-link" href="/tools/">Alle Rechner ↗</a> &nbsp; <a class="home-text-link" href="/meilen-sammeln/">Alle Sammelwege ↗</a> &nbsp; <a class="home-text-link" href="/amex-oder-payback/">Amex oder PAYBACK? ↗</a></p>
     </div></section>
 
-  <section class="home-personal" aria-labelledby="home-personal-title"><div class="container"><p class="home-index">Über das Projekt</p><h2 id="home-personal-title">Wer steckt dahinter?</h2><p>Ich bin Dominik, Vater von zwei Kindern. Hier teile ich unsere Buchungen und dokumentierten Flugsuchen in den Schulferien. Bei meinen Berechnungen berücksichtige ich auch Steuern, Zuschläge und bezahlte Alternativen – denn nicht jeder Prämienflug ist automatisch ein guter Deal.</p><a class="home-text-link" href="/ueber-das-projekt/">Über das Projekt ↗</a></div></section>
+  <section class="home-personal" aria-labelledby="home-personal-title"><div class="container"><p class="home-index">Mein Portemonnaie</p><h2 id="home-personal-title">Welche Karte nutze ich wofür?</h2><p>In meinem Portemonnaie stecken vier Karten. Mit der PAYBACK Amex sammle ich PAYBACK Punkte, mit der Amex Green halte ich mir mehrere Flugprogramme offen. Die Miles &amp; More Gold nutze ich für direkte Meilengutschriften, die Eurowings Premium für Reisen. Für den Einstieg würde ich zuerst prüfen, welche Karte zu meinen normalen Ausgaben passt.</p><a class="home-text-link" href="/ueber-das-projekt/">Mehr über mich ↗</a> · <a class="home-text-link" href="/sammelcheck/">Eigene Sammelrate schätzen ↗</a></div></section>
   <section class="home-final" aria-labelledby="home-final-title"><div class="container home-final-grid"><div><h2 id="home-final-title">Wie viele Meilen fehlen dir noch?</h2><p>Berechne Meilenbedarf, Sammelzeit und Zuzahlungen für deine Familie.</p></div><a class="home-button" href="/rechner/" data-event="start_calculator">Jetzt Meilenbedarf berechnen <span aria-hidden="true">↗</span></a></div></section>
   <div class="home-disclaimer"><div class="container"><strong>Transparenz:</strong> Ich nutze selbst verschiedene Karten- und Punkteprogramme und gebe hier meine persönliche Einordnung wieder. Affiliate-Links kennzeichne ich. Kreditkarten sollten nur genutzt werden, wenn die Abrechnung vollständig und pünktlich bezahlt wird. Ich gebe keine Finanz-, Steuer- oder Rechtsberatung und mache keine individuellen Produktempfehlungen.</div></div>
 </div>
+

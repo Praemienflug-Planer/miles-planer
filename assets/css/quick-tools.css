@@ -1,0 +1,14 @@
+.quick-page{width:min(92%,860px);margin:clamp(28px,6vw,78px) auto;color:#142d3b;line-height:1.6;font-size:1.06rem;overflow-wrap:anywhere}
+.quick-page h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.1;letter-spacing:-.04em;margin:24px 0}
+.quick-page h2{margin:32px 0 12px;font-size:1.5rem}
+.quick-page a{color:#08685f;text-decoration:underline;text-underline-offset:3px}
+.quick-page form,.quick-page blockquote{margin:26px 0 12px;background:#eef5f2;padding:clamp(16px,4vw,32px);border-radius:18px}
+.quick-page form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.quick-page label{display:flex;flex-direction:column;justify-content:end;gap:6px;font-weight:650;font-size:1rem;min-width:0}
+.quick-page :is(input,select,button){border:1px solid #879e99;border-radius:10px;padding:12px;background:white;color:#142d3b;font:inherit;width:100%;min-width:0;box-sizing:border-box}
+.quick-page button{background:#ddf1eb;cursor:pointer;margin-top:12px;font-weight:700;width:auto}
+.quick-page button:hover{background:#fff}
+#quick-result{background:#102b38;color:white;padding:clamp(18px,4vw,32px);border-radius:18px;font-variant-numeric:tabular-nums}
+#quick-result strong{display:block;color:#ddf1eb;font-size:1.35rem}
+#quick-result article{padding:18px 0;border-bottom:1px solid #50717c}
+#quick-result progress{display:block;width:100%;height:14px;accent-color:#66d5bf;margin:8px 0}
