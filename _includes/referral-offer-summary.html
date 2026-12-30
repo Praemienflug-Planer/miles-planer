@@ -4,7 +4,7 @@
   <h3>PAYBACK Amex auf einen Blick</h3>
   <dl><dt>Hinterlegter Bonus</dt><dd>{{ pb.bonus_display }}</dd><dt>Voraussetzung</dt><dd>{{ pb.minimum_spend_display }}</dd><dt>Jahresgebühr</dt><dd>{{ pb.annual_fee_display }}</dd></dl>
   <p>Für dich interessant, wenn du PAYBACK Punkte mit ohnehin geplanten Ausgaben sammeln möchtest. Prüfe Akzeptanz, ausgeschlossene Umsätze und weitere Gebühren.</p>
-  <p class="form-note">Angebotsstand: {{ pb.last_checked_display }}. Abweichende Aktionsfristen sind hinterlegt: {{ pb.valid_until_display }}. Ich prüfe die gültigen Bedingungen vor der Zusendung.</p>
+  <p class="form-note">Angebotsstand: {{ pb.last_checked_display }}. Aktion bis {{ pb.valid_until_display }}. Ich prüfe die gültigen Bedingungen vor der Zusendung.</p>
 </section>
 {% assign amex_cards = "green,gold,platinum" | split: "," %}
 {% for key in amex_cards %}
