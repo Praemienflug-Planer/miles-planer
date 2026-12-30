@@ -2,20 +2,20 @@
 .wallet-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,92px);margin:32px 0}
 .wallet-stack{position:relative;isolation:isolate}
 .wallet-stack input{position:absolute;width:1px;height:1px;opacity:0}
-.wallet-stack label{position:relative;display:grid;grid-template-columns:1fr auto;align-content:start;box-sizing:border-box;cursor:pointer;height:96px;margin:0;padding:16px 6%;border-radius:18px;border:1px solid #ffffff65;color:#182a32;box-shadow:0 -4px 12px #11232630;overflow:hidden;background:radial-gradient(ellipse at 115% 150%,transparent 53%,#ffffff50 53.3%,transparent 53.8%,transparent 58%,#ffffff60 58.2%,transparent 58.7%),linear-gradient(112deg,var(--w1),var(--w2));transition:height .24s ease}
-.wallet-stack label:not(:last-child){margin-bottom:-40px}
-.wallet-stack label strong{font:750 clamp(16px,2vw,21px)/1.35 system-ui,sans-serif;letter-spacing:-.03em;color:inherit}
-.wallet-stack label span,.wallet-stack label small{visibility:hidden}
-.wallet-stack label small{grid-column:1/-1;font:650 12px/1.3 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-top:12px}
-.wallet-stack input:checked+label{height:150px}
-.wallet-stack input:checked+label:last-child{height:110px}
-.wallet-stack input:checked+label :is(span,small){visibility:visible}
-.wallet-stack input:focus-visible+label{outline:3px solid white;outline-offset:-5px}
-.wallet-stack .wallet-mm{--w1:#e9cf87;--w2:#ba9347}
-.wallet-stack .wallet-pb{--w1:#103575;--w2:#006bb2;color:white}
-.wallet-stack .wallet-rose{--w1:#f6ddd5;--w2:#cf9484}
-.wallet-stack .wallet-green{--w1:#c7ebd8;--w2:#73b79a}
-.wallet-stack .wallet-ew{--w1:#ffe58a;--w2:#e3b44a;color:#75234c}
+.wallet-stack label{position:relative;display:block;box-sizing:content-box;height:0;min-height:0;margin:0;padding:0 0 19%;cursor:pointer;border:none;transition:padding-bottom .28s ease}
+.wallet-stack label:last-child{overflow:hidden;border-radius:4% / 20%}
+.wallet-stack input:checked+label{padding-bottom:64%}
+.wallet-stack input:checked+label:last-child{border-radius:4% / 6.35%;padding-bottom:62.8%}
+.wallet-stack label::before{content:"";display:block;position:absolute;inset:0 0 auto;aspect-ratio:960/603;border-radius:4% / 6.35%;box-shadow:0 -4px 12px #11232644}
+.wallet-stack label img{position:absolute;display:block;top:0;left:-6.25%;width:112.5%;max-width:none;height:auto}
+.wallet-stack label{clip-path:inset(0)}
+.wallet-stack label img{clip-path:inset(var(--trim) 5.5556% calc(100% - var(--trim) - var(--face)) 5.5556% round 3.6% / 6%)}
+.wallet-stack input:focus-visible+label::after{content:"";position:absolute;inset:2px;box-shadow:inset 0 0 0 3px white,inset 0 0 0 6px #102b38;border-radius:14px}
+.wallet-mm img{--trim:0.648%;--face:97.731%;transform:translateY(calc(-1 * var(--trim)))}
+.wallet-pb img{--trim:1.122%;--face:96.635%;transform:translateY(calc(-1 * var(--trim)))}
+.wallet-rose img{--trim:5.183%;--face:91.921%;transform:translateY(calc(-1 * var(--trim)))}
+.wallet-green img{--trim:2.524%;--face:95.110%;transform:translateY(calc(-1 * var(--trim)))}
+.wallet-ew img{--trim:0.328%;--face:98.852%;transform:translateY(calc(-1 * var(--trim)))}
 #portemonnaie .wallet-details h3{margin:12px 0 16px;color:#fffaf0;font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.12}
 .wallet-details article+article{margin-top:24px}
 @supports selector(:has(*)){
@@ -28,5 +28,6 @@
 }
 .wallet-bank{border-block:1px solid #ffffff44;display:grid;gap:6px;padding:22px 0;margin:0 0 22px;color:#d3ded8;line-height:1.6}
 .wallet-bank strong{color:#e8b596}
-@media(max-width:760px){.wallet-grid{grid-template-columns:1fr}.wallet-stack{width:min(100%,420px);margin:auto}.wallet-stack label{padding-inline:16px}}
+@media(max-width:760px){.wallet-grid{grid-template-columns:1fr}.wallet-stack{width:min(100%,420px);margin:auto}}
 @media(prefers-reduced-motion:reduce){.wallet-stack label{transition:none}}
+

@@ -16,7 +16,7 @@ extra_js:
   - "/assets/js/family-planner-engine.js?v=20261230-book"
   - "/assets/js/home-mini-planner.js?v=20261230-check"
 extra_css:
-  - "/assets/css/home-wallet.css?v=20261230"
+  - "/assets/css/home-wallet.css?v=20261230-original"
   - "/assets/css/home.css?v=20261205-final"
 schema_json: |
   {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://praemienflug-planer.de/#website","url":"https://praemienflug-planer.de/","name":"Prämienflug-Planer","inLanguage":"de-DE"},{"@type":"Organization","@id":"https://praemienflug-planer.de/#organization","name":"Prämienflug-Planer","url":"https://praemienflug-planer.de/","sameAs":["https://www.instagram.com/praemienflug_planer/"]},{"@type":"SoftwareApplication","name":"Prämienflug-Planer","url":"https://praemienflug-planer.de/","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"de-DE"}]}
@@ -115,15 +115,15 @@ schema_json: |
       <div class="wallet-grid">
         <div class="wallet-stack" role="radiogroup" aria-label="Karten in meiner Familie">
           <input type="radio" name="wallet" id="wallet-mm" aria-controls="explain-mm" checked>
-          <label for="wallet-mm" class="wallet-mm"><strong>Miles &amp; More Gold</strong><span aria-hidden="true">✓</span><small>Miles &amp; More</small></label>
+          <label for="wallet-mm" class="wallet-mm"><img src="/assets/img/wallet/mm.webp" width="1080" height="617" alt="Miles &amp; More Gold" loading="lazy" decoding="async"></label>
           <input type="radio" name="wallet" id="wallet-pb" aria-controls="explain-pb">
-          <label for="wallet-pb" class="wallet-pb"><strong>PAYBACK Amex · dm</strong><span aria-hidden="true">✓</span><small>PAYBACK</small></label>
+          <label for="wallet-pb" class="wallet-pb"><img src="/assets/img/wallet/pb.webp" width="1080" height="624" alt="PAYBACK Amex · dm" loading="lazy" decoding="async"></label>
           <input type="radio" name="wallet" id="wallet-rose" aria-controls="explain-rose">
-          <label for="wallet-rose" class="wallet-rose"><strong>Amex Rosé Gold</strong><span aria-hidden="true">✓</span><small>Membership Rewards</small></label>
+          <label for="wallet-rose" class="wallet-rose"><img src="/assets/img/wallet/rose.webp" width="1080" height="656" alt="Amex Rosé Gold" loading="lazy" decoding="async"></label>
           <input type="radio" name="wallet" id="wallet-green" aria-controls="explain-green">
-          <label for="wallet-green" class="wallet-green"><strong>Amex Green</strong><span aria-hidden="true">✓</span><small>Membership Rewards</small></label>
+          <label for="wallet-green" class="wallet-green"><img src="/assets/img/wallet/green.webp" width="1080" height="634" alt="Amex Green" loading="lazy" decoding="async"></label>
           <input type="radio" name="wallet" id="wallet-ew" aria-controls="explain-ew">
-          <label for="wallet-ew" class="wallet-ew"><strong>Eurowings Premium</strong><span aria-hidden="true">✓</span><small>Eurowings · Visa</small></label>
+          <label for="wallet-ew" class="wallet-ew"><img src="/assets/img/wallet/ew.webp" width="1080" height="610" alt="Eurowings Premium" loading="lazy" decoding="async"></label>
         </div>
         <div class="wallet-details" aria-live="polite">
           <article id="explain-mm"><p class="home-index">Miles &amp; More Gold</p><h3>Direkt aufs Meilenkonto</h3><p>Wenn ich gezielt für einen Prämienflug mit Miles &amp; More sammle, nutze ich die Goldkarte. Die Meilen aus meinen Kartenzahlungen landen direkt im Programm. So sehe ich bei der Reiseplanung, wie viele mir für vier Tickets noch fehlen.</p><a class="home-text-link" href="/meilen-sammeln/miles-and-more-kreditkarte/">Zur Miles &amp; More Kreditkarte ↗</a></article>
@@ -140,5 +140,6 @@ schema_json: |
   <section class="home-final" aria-labelledby="home-final-title"><div class="container home-final-grid"><div><h2 id="home-final-title">Wie viele Meilen fehlen dir noch?</h2><p>Berechne Meilenbedarf, Sammelzeit und Zuzahlungen für deine Familie.</p></div><a class="home-button" href="/rechner/" data-event="start_calculator">Jetzt Meilenbedarf berechnen <span aria-hidden="true">↗</span></a></div></section>
   <div class="home-disclaimer"><div class="container"><strong>Transparenz:</strong> Ich nutze selbst verschiedene Karten- und Punkteprogramme und gebe hier meine persönliche Einordnung wieder. Affiliate-Links kennzeichne ich. Kreditkarten sollten nur genutzt werden, wenn die Abrechnung vollständig und pünktlich bezahlt wird. Ich gebe keine Finanz-, Steuer- oder Rechtsberatung und mache keine individuellen Produktempfehlungen.</div></div>
 </div>
+
 
 
