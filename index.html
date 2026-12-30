@@ -16,6 +16,7 @@ extra_js:
   - "/assets/js/family-planner-engine.js?v=20261230-book"
   - "/assets/js/home-mini-planner.js?v=20261230-check"
 extra_css:
+  - "/assets/css/home-wallet.css?v=20261230"
   - "/assets/css/home.css?v=20261205-final"
 schema_json: |
   {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://praemienflug-planer.de/#website","url":"https://praemienflug-planer.de/","name":"Prämienflug-Planer","inLanguage":"de-DE"},{"@type":"Organization","@id":"https://praemienflug-planer.de/#organization","name":"Prämienflug-Planer","url":"https://praemienflug-planer.de/","sameAs":["https://www.instagram.com/praemienflug_planer/"]},{"@type":"SoftwareApplication","name":"Prämienflug-Planer","url":"https://praemienflug-planer.de/","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"de-DE"}]}
@@ -106,8 +107,38 @@ schema_json: |
       <p class="home-news-more"><a class="home-text-link" href="/tools/">Alle Rechner ↗</a> &nbsp; <a class="home-text-link" href="/meilen-sammeln/">Alle Sammelwege ↗</a> &nbsp; <a class="home-text-link" href="/amex-oder-payback/">Amex oder PAYBACK? ↗</a></p>
     </div></section>
 
-  <section class="home-personal" aria-labelledby="home-personal-title"><div class="container"><p class="home-index">Mein Portemonnaie</p><h2 id="home-personal-title">Welche Karte nutze ich wofür?</h2><p>In meinem Portemonnaie stecken vier Karten. Mit der PAYBACK Amex sammle ich PAYBACK Punkte, mit der Amex Green halte ich mir mehrere Flugprogramme offen. Die Miles &amp; More Gold nutze ich für direkte Meilengutschriften, die Eurowings Premium für Reisen. Für den Einstieg würde ich zuerst prüfen, welche Karte zu meinen normalen Ausgaben passt.</p><a class="home-text-link" href="/ueber-das-projekt/">Mehr über mich ↗</a> · <a class="home-text-link" href="/sammelcheck/">Eigene Sammelrate schätzen ↗</a></div></section>
+  <section class="home-personal" id="portemonnaie" aria-labelledby="home-personal-title">
+    <div class="container">
+      <p class="home-index">Mein Portemonnaie</p>
+      <h2 id="home-personal-title">Welche Karte nutze ich <em>wofür?</em></h2>
+      <p>In unserer Familie nutzen wir fünf Karten. Für den Einstieg reicht oft schon eine. Wähle eine Karte aus und schau dir an, wie ich sie einsetze.</p>
+      <div class="wallet-grid">
+        <div class="wallet-stack" role="radiogroup" aria-label="Karten in meiner Familie">
+          <input type="radio" name="wallet" id="wallet-mm" aria-controls="explain-mm" checked>
+          <label for="wallet-mm" class="wallet-mm"><strong>Miles &amp; More Gold</strong><span aria-hidden="true">✓</span><small>Miles &amp; More</small></label>
+          <input type="radio" name="wallet" id="wallet-pb" aria-controls="explain-pb">
+          <label for="wallet-pb" class="wallet-pb"><strong>PAYBACK Amex · dm</strong><span aria-hidden="true">✓</span><small>PAYBACK</small></label>
+          <input type="radio" name="wallet" id="wallet-rose" aria-controls="explain-rose">
+          <label for="wallet-rose" class="wallet-rose"><strong>Amex Rosé Gold</strong><span aria-hidden="true">✓</span><small>Membership Rewards</small></label>
+          <input type="radio" name="wallet" id="wallet-green" aria-controls="explain-green">
+          <label for="wallet-green" class="wallet-green"><strong>Amex Green</strong><span aria-hidden="true">✓</span><small>Membership Rewards</small></label>
+          <input type="radio" name="wallet" id="wallet-ew" aria-controls="explain-ew">
+          <label for="wallet-ew" class="wallet-ew"><strong>Eurowings Premium</strong><span aria-hidden="true">✓</span><small>Eurowings · Visa</small></label>
+        </div>
+        <div class="wallet-details" aria-live="polite">
+          <article id="explain-mm"><p class="home-index">Miles &amp; More Gold</p><h3>Direkt aufs Meilenkonto</h3><p>Wenn ich gezielt für einen Prämienflug mit Miles &amp; More sammle, nutze ich die Goldkarte. Die Meilen aus meinen Kartenzahlungen landen direkt im Programm. So sehe ich bei der Reiseplanung, wie viele mir für vier Tickets noch fehlen.</p><a class="home-text-link" href="/meilen-sammeln/miles-and-more-kreditkarte/">Zur Miles &amp; More Kreditkarte ↗</a></article>
+          <article id="explain-pb"><p class="home-index">PAYBACK Amex · dm</p><h3>Punkte beim Einkaufen</h3><p>Bei dm trenne ich zwei Schritte. Erst lasse ich meine PAYBACK Karte scannen, damit die passenden Coupons zählen. Dann bezahle ich mit der PAYBACK Amex. Die Gutschrift für die Kartenzahlung prüfe ich separat.</p><a class="home-text-link" href="/meilen-sammeln/payback/">So sammle ich mit PAYBACK ↗</a></article>
+          <article id="explain-rose"><p class="home-index">Amex Rosé Gold</p><h3>Gemeinsame Alltagsausgaben</h3><p>Die Rosé Gold ist die Hauptkarte meiner Frau. Für mich haben wir eine Zusatzkarte bestellt. So können wir mit den Ausgaben für unseren Alltag auf demselben Kartenkonto Membership Rewards sammeln.</p><a class="home-text-link" href="/meilen-sammeln/amex-kreditkarten/">Zum Amex-Kartenvergleich ↗</a></article>
+          <article id="explain-green"><p class="home-index">Amex Green</p><h3>Meine Punkte flexibel halten</h3><p>Die Green ist meine eigene Hauptkarte. Damit behalte ich meine Membership Rewards im Blick. Erst wenn ich für uns vier passende Plätze gefunden und die Zuzahlungen verglichen habe, entscheide ich über einen Transfer.</p><a class="home-text-link" href="/amex-meilen-umrechnen/">Amex Punkte umrechnen ↗</a></article>
+          <article id="explain-ew"><p class="home-index">Eurowings Premium</p><h3>Für unsere Reisen</h3><p>Bei der Eurowings Premium schaue ich vor allem auf die Reisen, die wir tatsächlich machen. Für meine Rechnung zählt, welche Leistungen ich mit zwei Kindern auf unseren Flügen wirklich nutze und was ich dafür sonst bezahlen würde.</p><a class="home-text-link" href="/meilen-sammeln/eurowings-kreditkarte/">Zur Eurowings Kreditkarte ↗</a></article>
+        </div>
+      </div>
+      <aside class="wallet-bank"><strong>Revolut · Nur für Überweisungen</strong><span>Für Einkäufe nutze ich andere Karten. In meiner Sammelrechnung setze ich deshalb bei Revolut keinen Kartenumsatz an.</span></aside>
+      <a class="home-text-link" href="/ueber-das-projekt/">Mehr über mich ↗</a> · <a class="home-text-link" href="/sammelcheck/">Eigene Sammelrate schätzen ↗</a>
+    </div>
+  </section>
   <section class="home-final" aria-labelledby="home-final-title"><div class="container home-final-grid"><div><h2 id="home-final-title">Wie viele Meilen fehlen dir noch?</h2><p>Berechne Meilenbedarf, Sammelzeit und Zuzahlungen für deine Familie.</p></div><a class="home-button" href="/rechner/" data-event="start_calculator">Jetzt Meilenbedarf berechnen <span aria-hidden="true">↗</span></a></div></section>
   <div class="home-disclaimer"><div class="container"><strong>Transparenz:</strong> Ich nutze selbst verschiedene Karten- und Punkteprogramme und gebe hier meine persönliche Einordnung wieder. Affiliate-Links kennzeichne ich. Kreditkarten sollten nur genutzt werden, wenn die Abrechnung vollständig und pünktlich bezahlt wird. Ich gebe keine Finanz-, Steuer- oder Rechtsberatung und mache keine individuellen Produktempfehlungen.</div></div>
 </div>
+
 
