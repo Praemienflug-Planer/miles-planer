@@ -170,6 +170,11 @@
     };
     // Prefill must not relabel the illustrative PAYBACK balance as Membership Rewards.
     if ($('program').value !== 'Miles & More') { $('nativePoints').value = '0'; $('sourcePoints').value = '0'; $('monthlyPoints').value = '0'; }
+    if (new URLSearchParams(location.search).get('quelle') === 'amex') {
+      for (const id of ['nativePoints','sourcePoints','monthlyPoints','bonus']) $(id).value = '0';
+      $('contextHint').hidden=false;
+      $('contextHint').textContent='Die Übernahme aus dem Amex-Rechner war nicht möglich. Trage dein Ergebnis bitte von Hand ein.';
+    }
     const token = location.hash.slice(1);
     if (/^plan-[a-f0-9-]{36}$/.test(token)) {
       try {
@@ -177,7 +182,13 @@
         if (data && data.program === $('program').value && ['nativePoints','sourcePoints','monthlyPoints'].every(k => Number.isSafeInteger(data[k]) && data[k] >= 0)) {
           for (const k of ['nativePoints','sourcePoints','monthlyPoints']) $(k).value = data[k];
           $('contextHint').hidden = false;
-          $('contextHint').textContent = 'Werte übernommen. Ergänze deine übrigen Punkte und prüfe die Reisedaten.';
+          if (data.origin === 'amex') {
+            const amount = data.sourcePoints ? fmt(data.sourcePoints)+' PAYBACK Punkte' :
+              fmt(data.nativePoints)+(data.program==='Avios'?' Avios':' Meilen');
+            $('contextHint').textContent = `Aus dem Amex-Rechner übernommen: ${amount}${data.program==='Avios'?'':' für '+data.program}. Es wurden keine Punkte übertragen. Wähle euer Ziel, die Reiseklasse und die Reisenden. Ergänze nur weiteres Guthaben.`;
+          } else {
+            $('contextHint').textContent = 'Werte übernommen. Ergänze deine übrigen Punkte und prüfe die Reisedaten.';
+          }
         }
         else throw new Error('Kein gespeicherter Plan');
       } catch {

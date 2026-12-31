@@ -5,6 +5,13 @@ description: "Wie viel sind 1.000 oder 100.000 Amex Punkte wert? MR in Avios, Fl
 canonical: "https://praemienflug-planer.de/amex-meilen-umrechnen/"
 ---
 <style>
+#mrPlan{margin:20px 0;padding:clamp(14px,3vw,24px);background:#10232d;border-radius:16px;color:#f8f5ed}
+#mrPlan h3{margin:0 0 10px;color:inherit;font:normal clamp(22px,3vw,30px)/1.16 Georgia,serif;overflow-wrap:anywhere}
+#mrPlan p{color:#d8e6e9;margin:0 0 16px;line-height:1.55}
+#mrPlan .btn{background:#ffb07a;color:#10232d;border:none;white-space:normal;max-width:100%;text-align:center;line-height:1.35;padding:13px 18px;font-weight:700}
+#mrPlan .btn:hover{background:#ffc69d}
+#mrPlan .btn:focus-visible{outline:3px solid white;outline-offset:3px}
+#mrPlan[hidden]{display:none}
 .mr-preset-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}.mr-preset{appearance:none;border:1px solid rgba(148,163,184,.3);background:rgba(255,255,255,.05);color:inherit;border-radius:999px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}.mr-preset:hover,.mr-preset:focus-visible{border-color:rgba(96,165,250,.7);background:rgba(59,130,246,.12)}.mr-example-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.mr-example{border:1px solid rgba(148,163,184,.24);border-radius:16px;padding:16px;background:rgba(255,255,255,.04)}.mr-example strong{display:block;font-size:1.25rem;margin-bottom:5px}.mr-example span{color:var(--muted);line-height:1.55}.mr-source{font-size:.92rem;color:var(--muted);line-height:1.6}@media(max-width:800px){.mr-example-grid{grid-template-columns:1fr}}
 .mr-referral{margin-top:18px;padding:18px;border:1px solid rgba(148,163,184,.32);border-radius:16px;background:rgba(59,130,246,.07)}.mr-referral h3{margin:0 0 8px}.mr-referral p{margin:0 0 12px}.mr-referral .hero-actions{margin:12px 0}.mr-referral .mr-source{margin:0}.mr-next-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.mr-referral .btn,.mr-next-actions .btn{white-space:normal;text-align:center;min-height:44px}@media(max-width:600px){.mr-referral .hero-actions,.mr-next-actions{display:grid;grid-template-columns:minmax(0,1fr)}.mr-referral .btn,.mr-next-actions .btn{width:100%;box-sizing:border-box}.mr-referral{padding:14px}}
 </style>
@@ -63,7 +70,12 @@ canonical: "https://praemienflug-planer.de/amex-meilen-umrechnen/"
           </div>
           <p class="mr-source">Prüfe vor der Übertragung die verfügbaren Plätze und die Zuzahlungen für alle Reisenden.</p>
           <div id="mrAviosHint" class="warning-box" hidden><strong>Qatar-Avios: den Weg über British Airways prüfen</strong><p id="mrAviosComparison"></p><p>Ich würde bei diesen regulären Kursen zuerst zu British Airways übertragen und die Avios anschließend kostenlos 1:1 zum eigenen verknüpften Qatar-Konto verschieben. <a href="#avios-transferweg">Voraussetzungen und Rechenbeispiel</a></p></div>
-          <h3>Was möchtest du als Nächstes prüfen?</h3>
+          <div id="mrPlan" hidden>
+            <h3 id="mrPlanTitle"></h3>
+            <p id="mrPlanNote"></p>
+            <button type="button" class="btn" id="mrPlanButton" data-event="amex_journey_click" data-placement="amex-familienrechner">Meine Reise mit diesen Meilen planen</button>
+          </div>
+          <h3>Weitere Möglichkeiten</h3>
           <div class="mr-next-actions">
             <a class="btn btn-secondary" href="#reisebeispiele" data-event="amex_journey_click" data-placement="amex-rechner-ergebnis">Reisebeispiele ansehen</a>
             <button class="btn btn-secondary" type="button" id="mrUseForValue" data-event="amex_value_start" data-placement="amex-rechner-ergebnis">MR in Wertrechner übernehmen</button>
@@ -241,7 +253,48 @@ canonical: "https://praemienflug-planer.de/amex-meilen-umrechnen/"
   indirectGroup.appendChild(milesAndMoreOption);
   select.appendChild(indirectGroup);
   document.getElementById('partnerTables').innerHTML=Object.entries(groups).map(([g,items])=>`<h3>${g}</h3><div class="seo-table-wrap"><table class="seo-table"><thead><tr><th>Partner</th><th>Verhältnis</th><th>Minimum in MR</th><th>Schritt in MR</th><th>100.000 MR ergeben</th></tr></thead><tbody>${items.map(({p})=>`<tr><td>${p.name}</td><td>${p.ratio}</td><td>${fmt(p.min)}</td><td>${fmt(p.step)}</td><td>${fmt(units(100000,p))} ${p.unit}</td></tr>`).join('')}</tbody></table></div>`).join('');
+  const planBox=document.getElementById('mrPlan');
+  const planNote=document.getElementById('mrPlanNote');
+  const planButton=document.getElementById('mrPlanButton');
+  const planPrograms=new Map([
+    ['Singapore Airlines KrisFlyer','KrisFlyer'],
+    ['Air France/KLM Flying Blue','Flying Blue'],
+    ['The British Airways Club','Avios'],
+    ['Iberia Club','Avios'],
+    ['Qatar Airways Privilege Club','Avios'],
+    ['PAYBACK','Miles & More']
+  ]);
+  let plan=null;
+  function showPlan(p,out,indirect){
+    const program=indirect?'Miles & More':planPrograms.get(p.name);
+    if(!program)return;
+    const payback=p.name==='PAYBACK';
+    const unit=program==='Avios'?'Avios':payback?'PAYBACK Punkten':'Meilen';
+    plan={origin:'amex',program,nativePoints:payback?0:out,sourcePoints:payback?out:0,monthlyPoints:0};
+    document.getElementById('mrPlanTitle').textContent=`Wie weit kommst du mit ${fmt(out)} ${unit}?`;
+    const detail=payback?'Für Miles & More rechnen wir mit deinen PAYBACK Punkten zum regulären Kurs von 1:1. ':
+      program==='Avios'?'Für Avios gelten allgemeine Richtwerte. Die Preise der einzelnen Airlines können abweichen. ':'';
+    planNote.textContent=detail+'Prüfe für eure Familie, wie viele Meilen fehlen und welche Zuzahlungen anfallen können. Deine Punkte bleiben bei Amex.';
+    planButton.textContent='Meine Reise mit diesen '+(payback?'Punkten':unit)+' planen';
+    planBox.hidden=false;
+  }
+  planButton.addEventListener('click',()=>{
+    if(!plan || result.hidden)return;
+    const url=new URL('/rechner/',location.origin);
+    url.searchParams.set('programm',plan.program);
+    url.searchParams.set('quelle','amex');
+    try{
+      const key='plan-'+crypto.randomUUID();
+      sessionStorage.setItem(key,JSON.stringify(plan));
+      url.hash=key;
+    }catch{
+      // The planner opens with zero balances and asks for manual entry.
+    }
+    location.assign(url.href);
+  });
   function calc(record=true){
+    plan=null;
+    planBox.hidden=true;
     const n=Number(points.value),idx=select.value;
     if(!Number.isSafeInteger(n)||n<=0||idx===''){error.textContent='Bitte eine positive ganze Punktzahl und einen Transferpartner wählen.';error.hidden=false;result.hidden=true;return;}
     error.hidden=true;
@@ -275,6 +328,7 @@ canonical: "https://praemienflug-planer.de/amex-meilen-umrechnen/"
       (indirect ? ` Zuerst erhältst du ${fmt(out)} PAYBACK Punkte. Diese kannst du ab 200 Punkten regulär 1:1 in Meilen umwandeln. Ein Bonus ist nicht eingerechnet.` : '');
     document.getElementById('mrUnits').textContent=`${fmt(out)} ${p.unit}`;
     document.getElementById('mrRatio').textContent=p.ratio;
+    showPlan(p,out,indirect);
     result.hidden=false;
     if(record){start();track('calculator_result_view',{partner_program:p.name});}
   }
