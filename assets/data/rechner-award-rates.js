@@ -12,7 +12,7 @@
     "USA West|Premium Economy": { ...usaPremium, strecke: "Frankfurt–San Francisco", basis: "Eigene Suche: 570,90 € Hinflug am 12.08.2027 plus 419,63 € Rückflug am 31.08.2027. Unterschiedliche Buchungsabfragen, kein bestätigter Gesamtpreis." },
     "Südafrika|Business": { betrag: 1050, strecke: "Frankfurt–Kapstadt", kabine: "Business", datum: "19.12.2026", quelle: "https://reisetopia.de/news/miles-more-zuschlaege-erhoehung/", geschaetzt: true, basis: "845 € Airline-Zuschläge für Hin und Rückflug plus pauschal rund 200 € geschätzte Steuern/Gebühren; gerundet. Kein bestätigter Gesamtpreis." },
     "Thailand|Business": { betrag: 1260, strecke: "Deutschland–Bangkok", kabine: "Business", datum: "26.12.2026", quelle: "/praemienflug-steuern-gebuehren/#bangkok-zuzahlungen-dezember-2026", geschaetzt: true, basis: "Eigene Suche: 628,59 € München–Bangkok am 16.08.2027. Gerundete ältere Return-Schätzung 2 × rund 630 € bleibt bestehen; Rückflug nicht bestätigt. Kein Partnerairline-Preis." },
-    "Japan|Business": { betrag: 799.13, strecke: "Frankfurt–Tokio", kabine: "Business", datum: "05.10.2026", quelle: "https://reisetopia.de/news/lufthansa-group-zuschlaege-praemienfluege/", basis: "Historische Roundtrip-Stichprobe vom Oktober; keine aktuelle Gesamtzuzahlung nach der Dezember-Erhöhung verifiziert." }
+    "Japan|Business": { betrag: 799.13, strecke: "Frankfurt–Tokio", kabine: "Business", datum: "05.10.2026", quelle: "https://reisetopia.de/news/lufthansa-group-zuschlaege-praemienfluege/", basis: "Der Oktoberwert umfasst beide Richtungen. Für den Hinflug ab Frankfurt in Business Comfort nennt meilenoptimieren am 28.12.2026 pro Person 66.976 Meilen und 438 € Zuzahlung. Der aktuelle Rückflugpreis ist offen." }
   };
 
   const factors = {
