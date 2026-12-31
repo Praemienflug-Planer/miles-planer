@@ -3,7 +3,7 @@
   <url><loc>https://praemienflug-planer.de/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://praemienflug-planer.de/angebote/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://praemienflug-planer.de/meilen-sammeln/bookbeat/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://praemienflug-planer.de/rechner/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://praemienflug-planer.de/rechner/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://praemienflug-planer.de/tools/</loc><lastmod>2026-08-27</lastmod></url>
   <url><loc>https://praemienflug-planer.de/faq/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://praemienflug-planer.de/ueber-das-projekt/</loc><lastmod>2026-06-02</lastmod></url>
@@ -13,7 +13,7 @@
   <url><loc>https://praemienflug-planer.de/impressum.html</loc><lastmod>2026-06-02</lastmod></url>
   <url><loc>https://praemienflug-planer.de/datenschutz.html</loc><lastmod>2026-06-02</lastmod></url>
   <url><loc>https://praemienflug-planer.de/meilen-sammeln/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://praemienflug-planer.de/meilen-sammeln-familie/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://praemienflug-planer.de/meilen-sammeln-familie/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://praemienflug-planer.de/praemienfluege-familie/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://praemienflug-planer.de/miles-and-more-meilenpooling-familie/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://praemienflug-planer.de/childs-award-flight-kinder-meilen/</loc><lastmod>2026-08-27</lastmod></url>
@@ -21,10 +21,10 @@
   <url><loc>https://praemienflug-planer.de/meilen-sammeln/anfaenger/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://praemienflug-planer.de/meilen-sammeln/amex/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://praemienflug-planer.de/meilen-sammeln/amex-kreditkarten/</loc><lastmod>2026-08-27</lastmod></url>
-  <url><loc>https://praemienflug-planer.de/amex-meilen-umrechnen/</loc><lastmod>2026-08-27</lastmod></url>
+  <url><loc>https://praemienflug-planer.de/amex-meilen-umrechnen/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://praemienflug-planer.de/amex-oder-payback/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://praemienflug-planer.de/meilen-sammeln/payback/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://praemienflug-planer.de/meilen-sammeln/payback-transferbonus/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://praemienflug-planer.de/meilen-sammeln/payback-transferbonus/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://praemienflug-planer.de/meilen-sammeln/payback-transferbonus-juli-2026/</loc><lastmod>2026-07-01</lastmod></url>
   <url><loc>https://praemienflug-planer.de/meilen-sammeln/payback-mallorca/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://praemienflug-planer.de/meilen-sammeln/payback-punkte-miles-and-more/</loc><lastmod>2026-12-05</lastmod></url>
@@ -50,4 +50,8 @@
   <url><loc>https://praemienflug-planer.de/meilen-new-york-osterferien-2027/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://praemienflug-planer.de/meilen-sammeln/miles-and-more-blue-aktion-dezember-2026/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://praemienflug-planer.de/reiseziele/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://praemienflug-planer.de/sammelcheck/</loc></url>
+  <url><loc>https://praemienflug-planer.de/meilenwert/</loc></url>
+  <url><loc>https://praemienflug-planer.de/wie-weit-komme-ich-mit-meinen-meilen/</loc></url>
+  <url><loc>https://praemienflug-planer.de/fehlende-punkte-nachtragen/</loc></url>
 </urlset>

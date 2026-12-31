@@ -56,8 +56,8 @@
     const ref = !partner && isMM ? rate.gebuehrenReferenz : null;
     $('taxesHint').textContent = state.taxesEdited ? 'Deine manuell eingetragene Gesamtzuzahlung je Person (Roundtrip)'
       : partner ? 'Bitte die Zuzahlung aus der Partner-Awardbuchung eintragen'
-      : ref ? `${ref.teilpreise ? "Addierte Teilpreise" : ref.geschaetzt ? "Geschätzter Planungswert" : "Historische Referenz"} ${ref.strecke} (${ref.datum}), Return – kein Livepreis`
-      : 'Älterer Planungswert, nicht live geprüft; bitte überschreiben';
+      : ref ? `${ref.teilpreise ? "Addierte Teilpreise" : ref.geschaetzt ? "Geschätzter Planungswert" : "Historische Referenz"} ${ref.strecke} (${ref.datum}) für Hin- und Rückflug. Bitte mit deiner Suche abgleichen.`
+      : `Schätzung vom ${rate.gebuehrenDatenstand || '10.05.2026'}. Bitte die Zuzahlung aus deiner aktuellen Suche eintragen.`;
     $('feesContext').textContent = partner
       ? 'Miles & More mit Partnerairline: Es gibt keinen einheitlichen Zuschlag. Trage Steuern, Flughafen- und Airline-Gebühren aus dem konkreten Angebot ein.'
       : ref ? `Lufthansa Group: ${ref.strecke}, ${ref.kabine}, ${ref.teilpreise ? "Planungswert aus addierten Teilpreisen" : ref.geschaetzt ? "geschätzter Planungswert" : "historische Referenz"} für Hin und Rückflug: ${euro(ref.betrag)} je Person (Quellenstand ${ref.datum}). ${ref.basis || ""} Der tatsächliche Buchungspreis geht immer vor.`
