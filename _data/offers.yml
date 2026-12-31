@@ -233,14 +233,14 @@ payback:
     foreign_cash_withdrawal_display: "0 € Kartenentgelt für Bargeldabhebung im Ausland"
 
 payback_transfer:
-  last_checked: "2026-12-31"
-  last_checked_display: "31.12.2026"
+  last_checked: "2027-01-01"
+  last_checked_display: "01.01.2027"
   minimum_points: 200
   minimum_points_display: "200 PAYBACK Punkten"
   ratio_display: "1:1"
   transfer_duration_display: "bis zu 5 Werktage"
   miles_subscription_months_display: "Anfang März und Anfang September"
-  current_bonus_percent: 0
-  current_bonus_display: "kein aktueller Transferbonus"
+  current_bonus_percent: 10
+  current_bonus_display: "10 % Transferbonus vom 01. bis 31.01.2027 ab 4.000 Punkten je manueller Übertragung"
   last_bonus_percent: 10
   last_bonus_period_display: "Juli 2026"
